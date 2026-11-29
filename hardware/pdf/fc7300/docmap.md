@@ -34,7 +34,7 @@
 | Запрос | Документ / место |
 | :--- | :--- |
 | Функция пина X / шар BGA / MUX-режимы | `Pinout_V1.3.xlsx` (листы `Pinout_FC7300F8MDT`, `BGA_mapping`) |
-| Питание V15/V25/V11, **V15_CFG**, **V15_BASE_DRIVER**, NPN mode, **V15_MCU** | AN0001 V0.7 p3/p14 · RM V2.3 p189, p329–330 · DS A4 §3.8 · локально: [`v15_mcu-config.md`](../schematics/v15_mcu-config.md) |
+| Питание V15/V25/V11, **V15_CFG**, **V15_BASE_DRIVER**, NPN mode, **V15_MCU** | AN0001 V0.7 p3/p14 · RM V2.3 p189, p329–330 · DS A4 §3.8 · локально: [`power.md`](../schematics/power.md), секция «V15 Core Supply Configuration» |
 | Abs. max / operating ranges, LVD/HVD, токи IDD | DS A4, Tables 2–9 |
 | Тактирование, PLL, кристаллы 24/32 MHz | `FC7300 Clocking Diagram_V1.3.pdf` + RM (Clocking chapter) |
 | FLEXCAN / CAN FD / base driver / wake-up | RM (FLEXCAN chapter) + демо-схемы (трансиверы) |
@@ -55,7 +55,7 @@
 | `FC7300_Demo_Schematic_JL_V2.0.pdf`, `FC7300_Demo_V1.0_Schematic_YT.pdf`, `FC7300_Demo_Board_3D_Top.jpg` | `EVB\` (схемы демо-плат) |
 | `..\pinout\FC7300F8MDT Pinout_V1.3.xlsx` | корень `Y:\Flagchip\FC7300` |
 | `..\pinout\fc7300-320-pin-a1.xlsx` | локальная выжимка пинаута под шилд (см. `pinout-rules-xls.md`) |
-| `..\schematics\fc7300-hat-pinout.md`, `v15_mcu-config.md` | разборы на основе пинаута/документации |
+| `..\schematics\fc7300-hat-pinout.md`, `power.md` (секция V15) | разборы на основе пинаута/документации |
 
 > ⚠️ Версии: при работе по конкретному вопросу брать **самую новую** версию
 > документа из списка выше (напр. RM V2.3 > V2.2; AN0001 V0.7 > EVB V0.3;
