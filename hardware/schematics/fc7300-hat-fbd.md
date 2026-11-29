@@ -44,6 +44,7 @@ graph LR
         SPI_FLASH[NOR Flash SPI2<br>L3: PTE11 CS / L2: PTE10 MISO<br>M1: PTE13 CLK / M2: PTA25 MOSI]:::peri
         I2C_EEPROM[EEPROM I2C1<br>V4: PTB5 SDA / V5: PTB30 SCL]:::peri
         UART_CONS[Консоль UART1<br>D2: PTA18 TX / D3: PTA19 RX]:::peri
+        SBC_SPI[Транспорт SBC (Этап 2) FCSPI0 ALT4<br>B1: PTG21 CS / F5: PTG23 SCK<br>C2: PTG22 MISO / A2: PTF23 MOSI]:::peri
     end
 
     %% -------------------------------------------------------------

@@ -2,6 +2,22 @@
 
 <img width="2653" height="1059" alt="image" src="https://github.com/user-attachments/assets/1ee9fb85-f34e-448c-a4c9-8f7e9db84f06" />
 
+## Selected FC7300 Stage-2 transport: **SPI0 (M2)**
+
+The FC7300 shield (Stage 2) is wired to **SPI0_M2** on the 40-pin header — the
+complete signal set (MISO / MOSI / CLK / CS0 / CS1). The shield-side controller
+is **FCSPI0 (ALT4)** — the only FCSPI instance working in Standby (PD0 domain):
+
+| 40-pin | GPIO | Signal | FC7300 (FCSPI0, ALT4) | BGA / Pad |
+| :---: | :---: | :--- | :--- | :--- |
+| 19 | 1_B2 | SPI0_MOSI_M2 | FCSPI0_SOUT | A2 / PTF23 |
+| 21 | 1_B1 | SPI0_MISO_M2 | FCSPI0_SIN | C2 / PTG22 |
+| 23 | 1_B3 | SPI0_CLK_M2 | FCSPI0_SCK | F5 / PTG23 |
+| 24 | 1_B4 | SPI0_CS0_M2 | FCSPI0_PCS0 | B1 / PTG21 |
+| 26 | 1_B5 | SPI0_CS1_M2 | — (spare CS) | — |
+
+Fixed 2026-11-29 (owner decision).
+
 ### SPI0
 | Pin | GPIO | Name     |
 |-----|------|------------|
