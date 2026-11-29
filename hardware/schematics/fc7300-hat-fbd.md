@@ -14,7 +14,7 @@ graph LR
     %% -------------------------------------------------------------
     subgraph CANFD_Stack [Полный стек CANFD]
         CAN_W[CAN0 Wakeup<br>PTE21 / PTE22]:::can
-        CAN1[CAN1FD<br>PTA11 / PTA12]:::can
+        CAN1[CAN1FD<br>PTE6 / PTE2]:::can
         CAN2[CAN2FD<br>PTD16 / PTD15]:::can
         CAN3[CAN3FD<br>PTA31 / PTB18]:::can
         CAN4[CAN4FD<br>PTC8 / PTB17]:::can
@@ -51,7 +51,7 @@ graph LR
     %% -------------------------------------------------------------
     subgraph DEBUG_Stack [Отладка и Системный контроль]
         DEBUG_PORT[Порт JTAG / SWD<br>E7: PTC4 CLK / B4: PTA4 DIO<br>C6: PTC5 TDI / F8: PTA10 TDO]:::debug
-        SYS_CTRL[Линии управления<br>B5: RESET_b / H16: PTD21 ISP_EN_B]:::debug
+        SYS_CTRL[Линии управления<br>B5: RESET_b / H16: PTD21 ISP_EN_B<br>B6: PTA11 NMI_b]:::debug
     end
 
     %% -------------------------------------------------------------
