@@ -21,3 +21,6 @@ dist/
 .claude/
 /AGENTS.md
 /CLAUDE.md
+
+# Local one-off/work scripts — never commit
+/06-scripts/

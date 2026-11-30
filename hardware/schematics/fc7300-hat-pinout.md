@@ -7,7 +7,7 @@
 - **1 × RGMII** (Высокоскоростной интерфейс Gigabit Ethernet)
 - **1 × FLEXCAN** с поддержкой пробуждения (Wakeup CANFD)
 - **7 × FLEXCAN** стандартных (Простые каналы CANFD)
-- **1 × UART** (Выделенная отладочная консоль на базе модуля FCUART1)
+- **1 × UART** (Выделенная отладочная консоль на базе модуля FCUART1; TX-линия — также линия пробуждения SBC через UART2 40-pin, см. `can-wakeup.md`)
 - **1 × I2C** (Шина данных I2C1 для работы с внешней системной EEPROM)
 - **1 × SPI** (Интерфейс FCSPI2 для подключения внешней энергонезависимой памяти NOR Flash)
 - **1 × NMI_b** (вход немаскируемого прерывания, PTA11 — освобождён переносом CAN1)
@@ -19,8 +19,8 @@
 | Интерфейс / Сигнал | Пин BGA320 | Имя вывода (Pad) | Режим MUX | Домен питания / Тип Pad | Описание и рекомендации |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **ОТЛАДОЧНАЯ КОНСОЛЬ (UART1)** | | | | | **Сохранено из Rev1** |
-| FCUART1_TX | **D2** | PTA18 | ALT4 (0x4) | PD0 / Normal | Линия передачи отладочной консоли. |
-| FCUART1_RX | **D3** | PTA19 | ALT4 (0x4) | PD0 / Normal | Линия приема отладочной консоли. |
+| FCUART1_TX | **D2** | PTA18 | ALT3 (0x3) | PD1 / Normal | Линия передачи отладочной консоли; на 40-pin SBC — линия пробуждения (пин 10, GPIO0_B6), см. [`can-wakeup.md`](can-wakeup.md). (MUX ALT3 и домен PD1 — исправлено 2026-11-30 по Pinout_V1.3 и RM Table 46) |
+| FCUART1_RX | **D3** | PTA19 | ALT3 (0x3) | PD1 / Normal | Линия приема отладочной консоли. (MUX ALT3 и домен PD1 — исправлено 2026-11-30 по Pinout_V1.3 и RM Table 46) |
 | **ШИНА EEPROM (I2C1)** | | | | | **Сохранено из Rev1** |
 | FCIIC1_SDA | **V4** | PTB5 | ALT3 (0x3) | VDD_HV_B / Normal | Линия данных I2C. Требуется внешний Pull-up. |
 | FCIIC1_SCL | **V5** | PTB30 | ALT3 (0x3) | VDD_HV_B / Normal | Линия тактирования I2C. Требуется внешний Pull-up. |
@@ -92,9 +92,9 @@ void Board_Pins_Init(void) {
     PCC->PCC_PTD   |= PCC_PCC_PTD_CGC_MASK;
     PCC->PCC_PORTE |= PCC_PCC_PORTE_CGC_MASK;
 
-    /* 2. Настройка отладочной консоли UART1 (ALT4) */
-    PORTA->PCR[18] = (4 << PORT_PCR_MUX_SHIFT); /* TX */
-    PORTA->PCR[19] = (4 << PORT_PCR_MUX_SHIFT) | PORT_PCR_PE_MASK | PORT_PCR_PS_MASK; /* RX + PullUp */
+    /* 2. Debug console UART1 (ALT3, corrected per Pinout_V1.3 on 2026-11-30) */
+    PORTA->PCR[18] = (3 << PORT_PCR_MUX_SHIFT); /* FCUART1_TX */
+    PORTA->PCR[19] = (3 << PORT_PCR_MUX_SHIFT) | PORT_PCR_PE_MASK | PORT_PCR_PS_MASK; /* FCUART1_RX + PullUp */
 
     /* 3. Настройка CAN0 с функцией пробуждения Wakeup (ALT4) */
     PORTE->PCR[21] = (4 << PORT_PCR_MUX_SHIFT); /* FLEXCAN0_TX */
