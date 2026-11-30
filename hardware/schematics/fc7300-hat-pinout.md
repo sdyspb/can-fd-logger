@@ -10,12 +10,12 @@ The full list of hardware interfaces included in the architecture of the board u
 - **1 × UART** (dedicated debug console on the FCUART1 module; the TX line is also the SBC wakeup line via the 40-pin header, see `can-wakeup.md`)
 - **1 × I2C** (I2C1) — reserved bus: no on-board EEPROM in this revision (owner decision 2026-11-30)
 - **1 × USB PD receiver (CH221K)** — hardware configuration only (Rset = 47 kΩ = 12 V), **no I2C, no FC7300 pins** (owner decision 2026-11-30)
-- **1 × ADC** (PTA7 = ADC2_SE11) — TPS26602 IMON current monitor (owner decision 2026-11-30)
+- **2 × ADC**: PTA7 = ADC2_SE11 — TPS26602 IMON current monitor (owner decision 2026-11-30); PTA6 = ADC2_SE13 — 5 V buck input voltage monitor, 5–20 V through a 1/9.55 divider (owner decision 2026-12-01)
 - **1 × SPI** (FCSPI2 interface for external non-volatile NOR Flash)
 - **1 × NMI_b** (non-maskable interrupt input, PTA11 — freed by the CAN1 move)
 - **1 × CAN_INH** (PTE26, PD0 — common CAN1–7 transceiver inhibit; CAN0_INH tied Low — see §5.1)
 
-> ⚠️ **Warning:** This interface set fully covers the technical requirements. All other on-chip blocks (the remaining ADC channels, comparators, FTU/eFTU/TPU timers, and the LIN, SENT, MSC and SDDF interfaces) are not brought out to the shield connectors and are clock-gated to minimize power consumption. Exception: one ADC pad (PTA7, IMON monitor).
+> ⚠️ **Warning:** This interface set fully covers the technical requirements. All other on-chip blocks (the remaining ADC channels, comparators, FTU/eFTU/TPU timers, and the LIN, SENT, MSC and SDDF interfaces) are not brought out to the shield connectors and are clock-gated to minimize power consumption. Exception: two ADC pads (PTA7 — IMON monitor, PTA6 — input voltage monitor).
 
 ## 1. Active Interface Specification of the New Shield
 
@@ -29,6 +29,7 @@ The full list of hardware interfaces included in the architecture of the board u
 | FCIIC1_SCL | **V5** | PTB30 | ALT3 (0x3) | VDD_HV_B / Normal | I2C clock line. Not connected in this revision; external pull-up required when used. |
 | **POWER MONITORING (IMON ADC)** | | | | | **TPS26602 eFuse current monitor (owner decision 2026-11-30)** |
 | IMON_ADC | **M20** | PTA7 | DEFAULT (0x0) | not listed in Pinout_V1.3 / Normal | ADC2_SE11. TPS26602 IMON (R_IMON = 18 kΩ) → PTA7 with a 100 kΩ series resistor + 100 nF to GND at the ADC input (no direct bypass cap on the IMON pin). VDDA/VREFH from the 3.3 V rail (full scale 3.3 V). Details: `power.md` (§Primary Input Protection), `02-analysis/2026-11-30-pta7-imon-adc.md`.
+| VIN_ADC | **L18** | PTA6 | DEFAULT (0x0) | not listed in Pinout_V1.3 / Normal | ADC2_SE13. 5 V buck input (after eFuse, 5–20 V) → divider 432 kΩ / 147 kΩ ∥ 5.1 V zener + 100 kΩ series / 147 kΩ (K ≈ 1/9.55) → 0.52–2.09 V at the ADC input, clamped at ≈ 3.04 V at a 38 V fault; 10 nF at the ADC input. VDDA/VREFH from the 3.3 V rail (full scale 3.3 V). Details: `power.md` (§Primary Input Protection), `02-analysis/2026-12-01-pta6-vin-adc.md`.
 | **NOR FLASH MEMORY (SPI2)** | | | | | **Carried over from Rev1** |
 | FCSPI2_PCS0 (CS) | **L3** | PTE11 | ALT5 (0x5) | PD0 / Normal | Chip select. |
 | FCSPI2_SIN (MISO) | **L2** | PTE10 | ALT5 (0x5) | PD0 / Normal | SPI data input. |
@@ -75,9 +76,9 @@ The full list of hardware interfaces included in the architecture of the board u
 
 All of the following on-chip resources are completely free on the new shield, do not conflict by pin with the active interfaces, and may be left unconnected or routed to test points.
 
-- **Free GPIOs:** 198 pins (out of 248 physically accessible in this package: 44 active interfaces — including 6 debug/NMI pins — + 5 EXP_GPIO (§5) + 1 CAN_INH (PTE26) assigned; PTA12 is free, PTA11 is taken by NMI_b; PTA7 is taken by IMON_ADC, §1).
+- **Free GPIOs:** 198 pins (out of 248 physically accessible in this package: 44 active interfaces — including 6 debug/NMI pins — + 5 EXP_GPIO (§5) + 1 CAN_INH (PTE26) assigned; PTA12 is free, PTA11 is taken by NMI_b; PTA7 is taken by IMON_ADC, PTA6 by VIN_ADC, §1).
 - **Free CANFD channels:** 6 modules (`FLEXCAN8` – `FLEXCAN13`, each with its own message RAM area).
-- **Analog modules:** 6 ADC blocks (`ADC0` – `ADC5`, 12-bit, up to 32 external channels each) and 1 fast comparator (`CMP`). One ADC pad (PTA7 = ADC2_SE11) is used for the IMON current monitor (§1), all other ADC pads are free.
+- **Analog modules:** 6 ADC blocks (`ADC0` – `ADC5`, 12-bit, up to 32 external channels each) and 1 fast comparator (`CMP`). Two ADC pads are used: PTA7 = ADC2_SE11 (IMON current monitor) and PTA6 = ADC2_SE13 (5 V buck input voltage monitor), §1; all other ADC pads are free.
 - **UART/LIN interfaces:** 13 hardware channels (`FCUART0` and the `FCUART2` – `FCUART13` group).
 - **SPI interfaces:** 7 independent controllers (`FCSPI0`, `FCSPI1` and the `FCSPI3` – `FCSPI7` group).
 - **I2C buses:** `FCIIC0` — 40-pin UPS I2C (§5.1); `FCIIC1` — reserved, no device in this revision.

@@ -44,6 +44,7 @@ Design requirements:
 | UVLO setpoint | 8 V (below 9 V minimum) |
 | OVP setpoint | 24 V (above 18 V maximum, below the 38 V clamp) |
 | Current monitor | FC7300 ADC on **PTA7** (ADC2_SE11), 3.3 V full scale, up to 2 A |
+| Voltage monitor | FC7300 ADC on **PTA6** (ADC2_SE13), divider 1/9.55, 5–20 V input → 0.52–2.09 V |
 
 Calculated resistor values (1 % series):
 
@@ -78,12 +79,36 @@ Supporting components (TI typical application, fig. 50):
 
 **IMON to FC7300 ADC — pin and input network (2026-11-30, owner-confirmed):**
 
-- **PTA7** (BGA M20 / LQFP 103), DEFAULT function = **ADC2_SE11**; `PORT_PCR` MUX = DEFAULT. Pin allocation recorded in the common table `fc7300-hat-pinout.md` §1 (since 2026-11-30). Alternatives (not selected): PTA6 (L18), PTC30 (L20), PTC29 (M16), PTC9 (M15), PTA17 (K18) — all free ADC2_SE pads.
+- **PTA7** (BGA M20 / LQFP 103), DEFAULT function = **ADC2_SE11**; `PORT_PCR` MUX = DEFAULT. Pin allocation recorded in the common table `fc7300-hat-pinout.md` §1 (since 2026-11-30). Alternatives (not selected): PTC30 (L20), PTC29 (M16), PTC9 (M15), PTA17 (K18) — free ADC2_SE pads; PTA6 (L18) has been assigned to the 5 V converter input monitor (VIN_ADC, below).
 - Input network at PTA7: **100 kΩ series** (IMON side, per TI DS §9.3.5.4) + **100 nF to GND at the ADC input** (10 nF for a faster response). The cap sits on the PTA7 side of the series resistor, not at the IMON pin → the "no bypass capacitor on IMON" requirement is preserved. RC ≈ 18 kΩ × 100 nF ≈ 1.8 ms (10 nF ≈ 180 µs) — acceptable for eFuse current monitoring. The cap also provides the low-impedance sampling node assumed by the FC7300 ADC spec (source ≈ 100 Ω + 100 nF, DS note 1).
 - Analog power (prerequisite for any FC7300 ADC use): VDDA / VREFH / VSSA / VREFL (pins H9/H8/J8/K8, N11/N12/N13/M13) from the **3.3 V rail**; all analog supplies shorted on the PCB (DS notes 3/4); VREFH = VDDA = 3.3 V → full scale 3.3 V. At I_LIM = 1.65 A: V_IMON ≈ 2.38 V typ / 2.52 V max (≤ 3.3 V, comfortable margin; the DS note-3 dead zone near VREFH is not reached in normal operation).
 - Reference: TPS26602 **RTN = shield GND = VSSA** (common ground).
 - Full analysis: `02-analysis/2026-11-30-pta7-imon-adc.md`.
 - **RTN must not be shorted to GND** — this disables the internal reverse-polarity protection and permanently damages the device on a reverse-input event
+
+**5 V converter input voltage monitor (PTA6) (owner decision 2026-12-01):**
+
+Measured point: input of the 5 V buck (12 V → 5 V), **after the TPS26602 eFuse** (automotive 9–18 V, range up to 20 V).
+
+- **PTA6** (BGA L18), DEFAULT function = **ADC2_SE13**; `PORT_PCR` MUX = DEFAULT. Free in the FBD; same ADC2 block as PTA7 (IMON). VDDA/VREFH from the 3.3 V rail (full scale 3.3 V) — already provided for IMON. The ADC works in WAIT/STOP (not STANDBY) — monitoring continues in the logger's sleep state.
+- Input divider (1 % resistors), total attenuation **K ≈ 0.1046 (1/9.55)**:
+
+| Component | Connection | Value |
+| :--- | :--- | :--- |
+| **R_V1** | 5 V converter input → node A | **432 kΩ** |
+| **R_V2** | Node A → GND | **147 kΩ** |
+| **Z1** (zener) | Node A → GND (∥ R_V2) | **5.1 V** (e.g. BZX84C5V1) |
+| **R_V3** | Node A → ADC input (series) | **100 kΩ** |
+| **R_V4** | ADC input → GND | **147 kΩ** |
+| **C_V** | ADC input → GND | **10 nF** |
+
+- The zener is **off in the normal range**: node A reaches 5.0 V only at ≈ 28.4 V input (at 20 V: node A ≈ 3.52 V) — the 5–20 V range is fully linear.
+- Overvoltage: Z1 clamps node A at ≈ 5.1 V → ADC input ≈ 3.04 V ≤ 3.3 V ✓. The 100 kΩ/147 kΩ second stage is mandatory — without it the 5.1 V clamp at node A would reach the ADC directly (out of range). Z1 is the **second barrier**; the first one is the eFuse OVP at 24 V.
+- Z1 conducts only above ≈ 28.4 V input (≈ 30 µA at a 38 V eFuse hard clamp). A zener conducts below its nominal voltage at microampere currents, so the clamp value is conservative (node A ≤ ~5.1 V → ADC ≤ 3.04 V). A **zener (not a TVS)** is preferred: TVS clamp levels are less predictable at µA currents.
+- R_V3 (100 kΩ series) limits the current through the ADC ESD structures under fault (same rationale as the IMON 100 kΩ). The 10 nF cap provides the low-impedance sampling node assumed by the FC7300 ADC spec.
+- ADC-input RC ≈ 86 kΩ (Thévenin) × 10 nF ≈ 0.86 ms — acceptable for supply monitoring. Bus load ≈ 524 kΩ (≈ 38 µA at 20 V).
+- ADC input voltage: 5 V → **0.52 V**; 12 V → **1.26 V**; 20 V → **2.09 V**; 24 V (eFuse OVP) → **2.51 V**; 38 V (clamped) → ≈ **3.04 V**. 12-bit resolution ≈ 7.7 mV at the input.
+- Full analysis: `02-analysis/2026-12-01-pta6-vin-adc.md`.
 
 ### Backup Battery
 
