@@ -11,6 +11,7 @@ The full list of hardware interfaces included in the architecture of the board u
 - **1 × I2C** (I2C1) — reserved bus: no on-board EEPROM in this revision (owner decision 2026-11-30)
 - **1 × SPI** (FCSPI2 interface for external non-volatile NOR Flash)
 - **1 × NMI_b** (non-maskable interrupt input, PTA11 — freed by the CAN1 move)
+- **1 × INH_CAN_LIN_ETH** (PTE26, PD0 — common CAN/LIN transceiver inhibit, demo-board net; CAN0 INH tied Low — see §5.1)
 
 > ⚠️ **Warning:** This interface set fully covers the technical requirements. All other on-chip blocks (ADCs, comparators, FTU/eFTU/TPU timers, and the LIN, SENT, MSC and SDDF interfaces) are not brought out to the shield connectors and are clock-gated to minimize power consumption.
 
@@ -70,7 +71,7 @@ The full list of hardware interfaces included in the architecture of the board u
 
 All of the following on-chip resources are completely free on the new shield, do not conflict by pin with the active interfaces, and may be left unconnected or routed to test points.
 
-- **Free GPIOs:** 204 pins (out of 248 physically accessible in this package: 38 interface + 6 debug/NMI assigned; PTA12 is free, PTA11 is taken by NMI_b).
+- **Free GPIOs:** 198 pins (out of 248 physically accessible in this package: 44 active interfaces — including 6 debug/NMI pins — + 5 EXP_GPIO (§5) + 1 INH_CAN_LIN_ETH (PTE26) assigned; PTA12 is free, PTA11 is taken by NMI_b).
 - **Free CANFD channels:** 6 modules (`FLEXCAN8` – `FLEXCAN13`, each with its own message RAM area).
 - **Analog modules:** 6 ADC blocks (`ADC0` – `ADC5`, 12-bit, up to 32 external channels each) and 1 fast comparator (`CMP`).
 - **UART/LIN interfaces:** 13 hardware channels (`FCUART0` and the `FCUART2` – `FCUART13` group).
@@ -154,7 +155,7 @@ Primary SBC: **Sige5 (RK3576)**; backup: **Sige7 (RK3588)** (owner decision 2026
 | 22 | MON_V (voltage sense) | PTA8 (A3, PD0) | **ADC1_SE14** | SARADC_VIN4 (dedicated, shared) | SARADC_IN4 (dedicated, shared) |
 | 27 | MON_I (current sense) | PTA9 (C5, PD0) | **ADC1_SE15** | GPIO3_B0 / PWM0_CH0_M3 | GPIO4_C6 / SPI3_CLK_M0 |
 | 28 | EXP_GPIO1 (PWM) | PTE23 (B7, PD0) | **FTU0_CH4** | GPIO2_D6 / PWM2_CH6_M2 | GPIO4_C5 / PWM6_M2 |
-| 29 | EXP_GPIO2 (PWM) | PTE26 (A4, PD0) | **FTU3_CH2** | GPIO3_C7 | GPIO1_D7 / PWM15_IR_M3 |
+| 29 | EXP_GPIO2 (PWM) | PTA14 (E10, PD0) | **FTU_FLT17 / GPIO + PWM via FTU** | GPIO3_C7 | GPIO1_D7 / PWM15_IR_M3 |
 | 31 | EXP_GPIO3 (PWM) | PTE27 (F7, PD0) | **FTU3_CH5** | GPIO3_D4 / I2C3_SCL_M2 | GPIO1_B7 / PWM13_M2 |
 | 33 | EXP_GPIO4 (PWM) | PTA12 (A5, PD0) | **FTU0_CH7** | GPIO2_D7 / PWM2_CH7_M2 | GPIO3_A7 / PWM8_M0 |
 | 35 | EXP_GPIO5 (interrupt input) | PTA13 (A7, PD0) | **FTU0_CH3 + GPIO IRQ** | GPIO0_C4 / PWM0_CH0_M0 (PMUIO) | GPIO3_B6 / PWM13_M0 |
@@ -165,8 +166,10 @@ Notes on the allocation:
 - **MON_V (22):** both the FC7300 (ADC1_SE14) and the SBC (dedicated SARADC_VIN4 on the Sige5 / SARADC_IN4 on the Sige7) sample the same net — two 12-bit ADCs on one sense line.
 - **MON_I (27):** current sense (shunt) — FC7300 ADC1_SE15 only.
 - **EXP_GPIO1–4 (28/29/31/33):** FTU channels in EPWM/CPWM mode (RM ch. 48) — PWM outputs; all can also be plain GPIO. **PTE24 (A6) and PTE25 (E9) are deliberately not used** — they are reserved by the storage design: microSD card detect (PTE24) and the optional Nano SD NAND load switch (PTE25), see `sd-storage.md`.
+- **INH_CAN_LIN_ETH — PTE26 (A4, PD0):** common inhibit line for the CAN/LIN transceivers (same net as on the FC7300 demo boards V1.0/V2.0). PD0 domain — usable in STANDBY. CAN0 (wakeup channel) transceiver must stay enabled while the MCU sleeps, so its INH is tied **Low (GND)** — the PTE26 net only drives CAN1–7 (and LIN if added).
 - **EXP_GPIO5 (35):** the "interrupt input" — GPIO with a pin interrupt; on the Sige5 the same position is GPIO0_C4 (PMUIO), so the SBC can use it as a deep-sleep wakeup source as well (input-only sharing is safe).
 - All 5 EXP_GPIOs support **asynchronous wakeup** of the FC7300 in low-power modes (RM ch. 42.3); the FC7300 forwards the event to the SBC via pin 10.
+- **PTE8 (T6) must not be used for INH:** it is already assigned to ENET_MDC (RGMII/SMI) and sits in the VDD_HV_B (PD1) domain — isolated in STANDBY.
 
 ### 5.2 Low-Power / Power-Domain Constraints
 
