@@ -13,6 +13,41 @@ The system is powered from a single **12 V DC source** delivered through the onb
 
 > **Note:** Ensure the Type-C PD source can supply enough current for the Sige7 plus all four CAN FD shields. A 12 V / 3 A (36 W) PD source is recommended as a minimum.
 
+### USB PD Receiver (CH224A)
+
+USB Type-C PD negotiation is performed by a **WCH CH224A** (USB PD 3.2 receiving protocol chip, up to 140 W EPR, AVS/PPS/SPR, BC1.2; input 4…30 V). Datasheet: `hardware/pdf/chrg-pd/ch224a-C42459160.pdf` (V2.0; replaces the old `ch224.pdf`).
+
+Configuration (owner decision 2026-11-30): **single-resistor mode** — this **automatically enables the I2C interface** (DS §5.2.3); CFG2/CFG3 double as SCL/SDA.
+
+| Item | Value |
+| :--- | :--- |
+| Requested voltage | **12 V** |
+| **Rset** (CFG1, pin 9 → GND) | **24 kΩ (1 %)** (DS Table 5-1: 6.8 kΩ = 9 V, **24 kΩ = 12 V**, 56 kΩ = 15 V, 120 kΩ = 20 V, 210 kΩ = 28 V) |
+| VHV (pin 1) | 4…30 V (32 V tolerant), external 1 µF |
+| VBUS (pin 8) | Shorted to VHV (voltage-sense input) |
+| PG (pin 10) | Power-Good, open-drain active low → FC7300 GPIO (optional) |
+| CC1/CC2 (pins 7/6) | Standard 5.1 kΩ Rd to GND (Type-C sink) |
+
+I2C: 7-bit address **0x22 or 0x23** (DS does not state a selection criterion — probe both); CH224A supports single-byte read/write only. Built-in 7–15 kΩ pull-ups on SCL/SDA — no external resistors needed; I/O levels up to 3.3 V.
+
+| Register | Function |
+| :--- | :--- |
+| 0x09 | Protocol status (BC1.2/QC2/QC3/PD activation, AVS/EPR presence) |
+| 0x0A | Switching the requested voltage |
+| 0x50 | Maximum available current in the current gear |
+| 0x60–0x8F | PD power data (adapter information) |
+
+FC7300 side — **FCIIC0, MUX = ALT2**; both pins free in the FBD, reserved for the CH224A:
+
+| CH224A pin | FC7300 pin | BGA / LQFP176 | FC7300 function |
+| :--- | :--- | :--- | :--- |
+| CFG2/SCL (2) | **PTA3** | E19 / 127 | FCIIC0_SCL (ALT2) |
+| CFG3/SDA (3) | **PTA2** | G15 / 128 | FCIIC0_SDA (ALT2) |
+
+I2C1 (PTB5/PTB30) is **not** used — it is reserved for the optional EEPROM (see `fc7300-hat-fbd.md`). I/O levels match: FC7300 3.3 V = CH224A I2C max 3.3 V.
+
+> **CH224K → CH224A replacement (DS §7):** pin 1 is **VHV** (32 V tolerant), not VDD (3.6 V) — the R1/R2 of the CH224K schematic become 0 Ω; CFG2/CFG3 have built-in pull-ups (no external resistors); the single-resistor Rset values differ between CH224A and CH224K — use Table 5-1 above.
+
 ### Primary Input Protection (TPS26602 eFuse)
 
 The main power input (9–18 V automotive range) is protected by a **TI TPS26602** (60 V, 2 A industrial eFuse, auto-retry fault response, fixed 38 V OVP clamp). Datasheet: `hardware/pdf/prot/TPS26600PWPR-C544399.pdf` (SLVSDG2G, TPS2660x family).

@@ -43,6 +43,7 @@ graph LR
     subgraph PERI_Stack [Системная периферия]
         SPI_FLASH[NOR Flash SPI2<br>L3: PTE11 CS / L2: PTE10 MISO<br>M1: PTE13 CLK / M2: PTA25 MOSI]:::peri
         I2C1_RSV["I2C1 — зарезервирована, без EEPROM в этой ревизии<br>V4: PTB5 SDA / V5: PTB30 SCL"]:::peri
+        I2C0_PD["I2C0 — USB PD-приемник CH224A<br>E19: PTA3 SCL / G15: PTA2 SDA (ALT2)"]:::peri
         UART_CONS[Консоль UART1<br>D2: PTA18 TX / D3: PTA19 RX]:::peri
         SBC_SPI["Транспорт SBC (Этап 2) FCSPI0 ALT4<br>B1: PTG21 CS / F5: PTG23 SCK<br>C2: PTG22 MISO / A2: PTF23 MOSI"]:::peri
     end
@@ -75,4 +76,5 @@ graph LR
 ```
 
 > **EEPROM (решение владельца 2026-11-30):** встроенная I2C-EEPROM в этой ревизии не ставится — шина I2C1 зарезервирована. Серийный номер и номер ревизии платы — в опциональной небольшой I2C-EEPROM, подключаемой к I2C 40-pin заголовка SBC (пины 3/5: **Sige7: I2C7_M3**, **Sige5: I2C5_M0**); читается SBC при необходимости.
+> **CH224A — USB PD-приемник (решение владельца 2026-11-30):** чип в режиме одиночного резистора: **Rset = 24 кОм** (CFG1→GND) = запрос 12 В; в этом режиме I2C включается автоматически. I2C = **FCIIC0, MUX = ALT2**: **PTA3 (E19) = SCL**, **PTA2 (G15) = SDA** — оба свободны в данном FBD и зарезервированы под CH224A. Адрес I2C 0x22/0x23, встроенные подтяжки 7–15 кОм (внешние резисторы не нужны). Детали: `power.md` (секция «USB PD Receiver (CH224A)»), даташит `hardware/pdf/chrg-pd/ch224a-C42459160.pdf` (V2.0).
 
