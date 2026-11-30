@@ -11,7 +11,7 @@ The full list of hardware interfaces included in the architecture of the board u
 - **1 × I2C** (I2C1) — reserved bus: no on-board EEPROM in this revision (owner decision 2026-11-30)
 - **1 × SPI** (FCSPI2 interface for external non-volatile NOR Flash)
 - **1 × NMI_b** (non-maskable interrupt input, PTA11 — freed by the CAN1 move)
-- **1 × INH_CAN_LIN_ETH** (PTE26, PD0 — common CAN/LIN transceiver inhibit, demo-board net; CAN0 INH tied Low — see §5.1)
+- **1 × CAN_INH** (PTE26, PD0 — common CAN1–7 transceiver inhibit; CAN0_INH tied Low — see §5.1)
 
 > ⚠️ **Warning:** This interface set fully covers the technical requirements. All other on-chip blocks (ADCs, comparators, FTU/eFTU/TPU timers, and the LIN, SENT, MSC and SDDF interfaces) are not brought out to the shield connectors and are clock-gated to minimize power consumption.
 
@@ -71,7 +71,7 @@ The full list of hardware interfaces included in the architecture of the board u
 
 All of the following on-chip resources are completely free on the new shield, do not conflict by pin with the active interfaces, and may be left unconnected or routed to test points.
 
-- **Free GPIOs:** 198 pins (out of 248 physically accessible in this package: 44 active interfaces — including 6 debug/NMI pins — + 5 EXP_GPIO (§5) + 1 INH_CAN_LIN_ETH (PTE26) assigned; PTA12 is free, PTA11 is taken by NMI_b).
+- **Free GPIOs:** 198 pins (out of 248 physically accessible in this package: 44 active interfaces — including 6 debug/NMI pins — + 5 EXP_GPIO (§5) + 1 CAN_INH (PTE26) assigned; PTA12 is free, PTA11 is taken by NMI_b).
 - **Free CANFD channels:** 6 modules (`FLEXCAN8` – `FLEXCAN13`, each with its own message RAM area).
 - **Analog modules:** 6 ADC blocks (`ADC0` – `ADC5`, 12-bit, up to 32 external channels each) and 1 fast comparator (`CMP`).
 - **UART/LIN interfaces:** 13 hardware channels (`FCUART0` and the `FCUART2` – `FCUART13` group).
@@ -166,7 +166,7 @@ Notes on the allocation:
 - **MON_V (22):** both the FC7300 (ADC1_SE14) and the SBC (dedicated SARADC_VIN4 on the Sige5 / SARADC_IN4 on the Sige7) sample the same net — two 12-bit ADCs on one sense line.
 - **MON_I (27):** current sense (shunt) — FC7300 ADC1_SE15 only.
 - **EXP_GPIO1–4 (28/29/31/33):** FTU channels in EPWM/CPWM mode (RM ch. 48) — PWM outputs; all can also be plain GPIO. **PTE24 (A6) and PTE25 (E9) are deliberately not used** — they are reserved by the storage design: microSD card detect (PTE24) and the optional Nano SD NAND load switch (PTE25), see `sd-storage.md`.
-- **INH_CAN_LIN_ETH — PTE26 (A4, PD0):** common inhibit line for the CAN/LIN transceivers (same net as on the FC7300 demo boards V1.0/V2.0). PD0 domain — usable in STANDBY. CAN0 (wakeup channel) transceiver must stay enabled while the MCU sleeps, so its INH is tied **Low (GND)** — the PTE26 net only drives CAN1–7 (and LIN if added).
+- **CAN_INH — PTE26 (A4, PD0):** common inhibit line for the CAN1–7 transceivers (same pin as on the FC7300 demo boards V1.0/V2.0). PD0 domain — usable in STANDBY. The CAN0 (wakeup channel) transceiver must stay enabled while the MCU sleeps, so **CAN0_INH is tied Low (GND)** — the CAN_INH net only drives CAN1–7.
 - **EXP_GPIO5 (35):** the "interrupt input" — GPIO with a pin interrupt; on the Sige5 the same position is GPIO0_C4 (PMUIO), so the SBC can use it as a deep-sleep wakeup source as well (input-only sharing is safe).
 - All 5 EXP_GPIOs support **asynchronous wakeup** of the FC7300 in low-power modes (RM ch. 42.3); the FC7300 forwards the event to the SBC via pin 10.
 - **PTE8 (T6) must not be used for INH:** it is already assigned to ENET_MDC (RGMII/SMI) and sits in the VDD_HV_B (PD1) domain — isolated in STANDBY.
