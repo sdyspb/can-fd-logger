@@ -7,7 +7,7 @@
 | Файл | Компонент | Описание | Даташит / ссылка |
 |---|---|---|---|
 | [`sbc/ArmSoM-Sige7_1V1_20231218 Sch.pdf`](sbc/ArmSoM-Sige7_1V1_20231218%20Sch.pdf) | ArmSoM **Sige7** (RK3588) | Схема платы SBC v1.1 | [ArmSoM Sige7 — docs](https://docs.armsom.org/armsom-sige7) |
-| [`sbc/armsom-sige5-1v3_Sch.pdf`](sbc/armsom-sige5-1v3_Sch.pdf) | ArmSoM **Sige5** (RK3588) | Схема платы SBC v1.3 (reference) | [ArmSoM Sige5 — docs](https://docs.armsom.org/armsom-sige5) |
+| [`sbc/armsom-sige5-1v3_Sch.pdf`](sbc/armsom-sige5-1v3_Sch.pdf) | ArmSoM **Sige5** (RK3576) | Схема платы SBC v1.3 (основной SBC, решение владельца 2026-11-30) | [ArmSoM Sige5 — docs](https://docs.armsom.org/armsom-sige5) |
 | [`fc7300/FC7300_Demo_V1.0_Schematic_YT.pdf`](fc7300/FC7300_Demo_V1.0_Schematic_YT.pdf) | FC7300 Demo Board V1.0 | Схема демо-платы с 1000Base-T1 PHY YT8011A / RTL9010AA | [Flagchip (旗芯微)](https://www.flagchip.com.cn/en/) — даташит FC7300 доступен по запросу |
 | [`fc7300/FC7300_Demo_Schematic_JL_V2.0.pdf`](fc7300/FC7300_Demo_Schematic_JL_V2.0.pdf) | FC7300 Demo Board V2.0 | Схема демо-платы с 1000Base-T1 PHY JL3113A + U3800 TD6810 | [Flagchip (旗芯微)](https://www.flagchip.com.cn/en/) |
 | [`fc7300/FC7300_Demo_Board_3D_Top.jpg`](fc7300/FC7300_Demo_Board_3D_Top.jpg) | FC7300 Demo Board | 3D-рендер демо-платы (вид сверху) | — |
@@ -22,6 +22,8 @@
 | [`conn/DS1023-2X20S21.pdf`](conn/DS1023-2X20S21.pdf) | CONNFLY (晨翔电子) **DS1023-2X20S21** | Гнездовой штырьковый разъём 2×20 (40 пинов), шаг 2.54 мм, straight, покрытие 2 (Ni + gold flash), высота профиля 8.5 мм; 500 V AC, 20 mΩ, −40…+105 °C (чертёж C-DS1023-XXX1-B) | — |
 | [`conn/pld/ds1021-series.pdf`](conn/pld/ds1021-series.pdf) | CONNFLY (晨翔电子) **серия DS1021** | Гнездовые штырьковые разъёмы 2.54 мм: однорядные 1x1–1x40, двухрядные 2x1–2x40, трёхрядные 3x1–3x40; 3 A / 250 V AC, 600 V AC, gold flash, PBT UL94V-0, −40…+105 °C | — |
 | [`prot/sm24canb-02htg-l-C41376477.pdf`](prot/sm24canb-02htg-l-C41376477.pdf) | Shenzhen Pielenst (TECHPUBLIC) **SM24CANB-02HTG-L** | Массив ESD-защитных диодов для CAN-линий (2 диода, SOT23): V_RWM 24 V, двунаправленный, 280 W / 6 A пиковой импульса (8/20 мкс), IEC 61000-4-2 ±30 kV, EFT 40 A, молния 6 A, V_C 55 V, −55…+125 °C | [szpielenst.com](https://www.szpielenst.com) · LCSC C41376477 |
+| [`prot/12v-battery-prot-design.pdf`](prot/12v-battery-prot-design.pdf) | TI **TIDA-01167** (TIDUC41A, rev. 2017) | Референс-дизайн защиты автомобильного входа 12/24 V: OVP/UVLO, обратная полярность, перегрузка, jump-start, несупрессированные load-dump-импульсы; на базе LM5060-Q1 + TPS7A1650 + LM2903-Q1 (эталон по 12 V входу логгера) | [TI Design TIDA-01167](https://www.ti.com/tool/TIDA-01167) |
+| [`prot/lm5060.pdf`](prot/lm5060.pdf) | TI **LM5060** | High-side protection controller для внешнего N-MOSFET: вход 5.5–65 V, OVP, UVLO с гистерезисом, ограничение inrush-тока, charge pump gate driver, Iq < 15 µA, AEC-Q100 (SNVS628G, rev. 2016) | [TI LM5060](https://www.ti.com/product/LM5060) |
 | [`nand/MKDN512GCL-ZC-C52753986.pdf`](nand/MKDN512GCL-ZC-C52753986.pdf) | MK Founder **MKDN512GCL-ZC** | Nano SD NAND 512 Gbit (≈64 ГБ), TLC, 80/29 MB/s (чтение/запись), до 208 МГц, SD- и SPI-режимы, встроенный HW ECC, wear leveling; LGA-16 9×13 мм, −25…+85 °C | [MK Founder](https://www.mkfounder.com) · LCSC C52753986 |
 
 > Примечание: локальные PDF дублируют содержимое официальных даташитов (за исключением
