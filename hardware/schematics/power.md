@@ -37,7 +37,7 @@ I2C: 7-bit address **0x22 or 0x23** (DS does not state a selection criterion —
 | 0x50 | Maximum available current in the current gear |
 | 0x60–0x8F | PD power data (adapter information) |
 
-FC7300 side — **FCIIC0, MUX = ALT2**; both pins free in the FBD, reserved for the CH224A:
+FC7300 side — **FCIIC0, MUX = ALT3 (0x3)**; both pins free in the FBD, reserved for the CH224A (pin allocation: `fc7300-hat-pinout.md` §1). The same FCIIC0 bus is also brought out on PTE19/PTE20 (40-pin UPS I2C, `fc7300-hat-pinout.md` §5.1) — one shared SCL/SDA net:
 
 | CH224A pin | FC7300 pin | BGA / LQFP176 | FC7300 function |
 | :--- | :--- | :--- | :--- |
@@ -95,7 +95,7 @@ Supporting components (TI typical application, fig. 50):
 
 **IMON to FC7300 ADC — pin and input network (2026-11-30, owner-confirmed):**
 
-- **PTA7** (BGA M20 / LQFP 103), DEFAULT function = **ADC2_SE11**; `PORT_PCR` MUX = DEFAULT. PTA7 is free in the FBD (`fc7300-hat-fbd.md`) and is reserved for IMON from this date on. Alternatives (not selected): PTA6 (L18), PTC30 (L20), PTC29 (M16), PTC9 (M15), PTA17 (K18) — all free ADC2_SE pads.
+- **PTA7** (BGA M20 / LQFP 103), DEFAULT function = **ADC2_SE11**; `PORT_PCR` MUX = DEFAULT. Pin allocation recorded in the common table `fc7300-hat-pinout.md` §1 (since 2026-11-30). Alternatives (not selected): PTA6 (L18), PTC30 (L20), PTC29 (M16), PTC9 (M15), PTA17 (K18) — all free ADC2_SE pads.
 - Input network at PTA7: **100 kΩ series** (IMON side, per TI DS §9.3.5.4) + **100 nF to GND at the ADC input** (10 nF for a faster response). The cap sits on the PTA7 side of the series resistor, not at the IMON pin → the "no bypass capacitor on IMON" requirement is preserved. RC ≈ 18 kΩ × 100 nF ≈ 1.8 ms (10 nF ≈ 180 µs) — acceptable for eFuse current monitoring. The cap also provides the low-impedance sampling node assumed by the FC7300 ADC spec (source ≈ 100 Ω + 100 nF, DS note 1).
 - Analog power (prerequisite for any FC7300 ADC use): VDDA / VREFH / VSSA / VREFL (pins H9/H8/J8/K8, N11/N12/N13/M13) from the **3.3 V rail**; all analog supplies shorted on the PCB (DS notes 3/4); VREFH = VDDA = 3.3 V → full scale 3.3 V. At I_LIM = 1.65 A: V_IMON ≈ 2.38 V typ / 2.52 V max (≤ 3.3 V, comfortable margin; the DS note-3 dead zone near VREFH is not reached in normal operation).
 - Reference: TPS26602 **RTN = shield GND = VSSA** (common ground).
