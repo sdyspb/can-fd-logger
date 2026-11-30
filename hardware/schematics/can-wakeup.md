@@ -11,10 +11,19 @@ bank, so it is the only serial interface capable of waking the SBC.
 
 ### Wiring
 
-| Signal | 40-pin | SBC (RK3588) | FC7300 |
-| :--- | :---: | :--- | :--- |
-| **Wakeup line** | 10 | `UART2_RX_M0` / **GPIO0_B6** (PMUIO) | `FCUART1_TX` — **PTA18** (D2), MUX **ALT3** |
-| SBC → FC7300 (optional) | 8 | `UART2_TX_M0` / GPIO0_B5 (PMUIO) | `FCUART1_RX` — **PTA19** (D3), MUX **ALT3** |
+| Signal | 40-pin | SBC Sige7 (RK3588) | SBC Sige5 (RK3576, primary) | FC7300 |
+| :--- | :---: | :--- | :--- | :--- |
+| **Wakeup line** | 10 | `UART2_RX_M0` / **GPIO0_B6** (PMUIO) | `UART0_RX_M0` / **GPIO0_D5** (PMUIO) | `FCUART1_TX` — **PTA18** (D2), MUX **ALT3** |
+| SBC → FC7300 (optional) | 8 | `UART2_TX_M0` / GPIO0_B5 (PMUIO) | `UART0_TX_M0` / GPIO0_D4 (PMUIO) | `FCUART1_RX` — **PTA19** (D3), MUX **ALT3** |
+
+The wakeup design is **portable**: the same physical position (pin 10) sits in
+bank 0 (PMUIO) on both boards, so it can wake the SoC from deep sleep either
+way (Sige5: the whole GPIO0 bank of the RK3576 is PMUIO, V1.3 schematic sheet
+`RK3576-OSC/PLL/PMUIO/SARADC`). Differences are SBC-side only:
+
+- **Sige7:** UART2_M0 in debug mode, GPIO0_B6 (gpiochip0 offset 54).
+- **Sige5:** UART0_M0 in debug mode (`&uart0`, `uart0m0_xfer`), GPIO0_D5
+  (gpiochip0 offset 29 — verify with `gpioinfo`).
 
 Wakeup direction: the FC7300 drives pin 10 **low**. Pin 8 is optional (commands
 from the SBC: time sync, graceful shutdown). No hardware jumper is needed — the
