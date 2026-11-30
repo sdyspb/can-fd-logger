@@ -1,7 +1,7 @@
 # PTA7 for TPS26602 IMON current monitoring — pin analysis
 
 Date: 2026-11-30
-Status: analysis complete, awaiting owner confirmation of the PTA7 assignment.
+Status: **confirmed by owner (2026-11-30)** — PTA7 assignment recorded in `hardware/schematics/power.md` (IMON to FC7300 ADC section).
 
 ## Context
 
@@ -126,6 +126,4 @@ PTA27/PTA28, PTF3/PTI2) — re-check against the FBD before assigning.
 
 ## Next steps
 
-1. Owner: confirm PTA7 (or pick an alternative).
-2. Record the assignment in `hardware/schematics/power.md`: IMON → PTA7
-   (ADC2_SE11, MUX = DEFAULT), 100 kΩ series + 100 nF at the ADC input.
+- Done: assignment recorded in `power.md` (2026-11-30, owner-confirmed).

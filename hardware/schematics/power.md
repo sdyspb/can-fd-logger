@@ -25,7 +25,7 @@ Design requirements:
 | Current limit | 1.65 A (selected 1.64 A) |
 | UVLO setpoint | 8 V (below 9 V minimum) |
 | OVP setpoint | 24 V (above 18 V maximum, below the 38 V clamp) |
-| Current monitor | 3.3 V ADC, full range up to 2 A |
+| Current monitor | FC7300 ADC on **PTA7** (ADC2_SE11), 3.3 V full scale, up to 2 A |
 
 Calculated resistor values (1 % series):
 
@@ -57,6 +57,14 @@ Supporting components (TI typical application, fig. 50):
 - R_FLT (FLT → RTN) = 100 kΩ, C_IN = 1 µF, C_dVdT = 2.2 µF, C_OUT = 2.2 mF
 - MODE → RTN (TPS26602: circuit-breaker with auto-retry)
 - IMON: **no bypass capacitor** (keeps monitoring delay low); add a series **100 kΩ** between IMON and the ADC input (limits current through the ADC ESD structures under reverse-polarity fault)
+
+**IMON to FC7300 ADC — pin and input network (2026-11-30, owner-confirmed):**
+
+- **PTA7** (BGA M20 / LQFP 103), DEFAULT function = **ADC2_SE11**; `PORT_PCR` MUX = DEFAULT. PTA7 is free in the FBD (`fc7300-hat-fbd.md`) and is reserved for IMON from this date on. Alternatives (not selected): PTA6 (L18), PTC30 (L20), PTC29 (M16), PTC9 (M15), PTA17 (K18) — all free ADC2_SE pads.
+- Input network at PTA7: **100 kΩ series** (IMON side, per TI DS §9.3.5.4) + **100 nF to GND at the ADC input** (10 nF for a faster response). The cap sits on the PTA7 side of the series resistor, not at the IMON pin → the "no bypass capacitor on IMON" requirement is preserved. RC ≈ 18 kΩ × 100 nF ≈ 1.8 ms (10 nF ≈ 180 µs) — acceptable for eFuse current monitoring. The cap also provides the low-impedance sampling node assumed by the FC7300 ADC spec (source ≈ 100 Ω + 100 nF, DS note 1).
+- Analog power (prerequisite for any FC7300 ADC use): VDDA / VREFH / VSSA / VREFL (pins H9/H8/J8/K8, N11/N12/N13/M13) from the **3.3 V rail**; all analog supplies shorted on the PCB (DS notes 3/4); VREFH = VDDA = 3.3 V → full scale 3.3 V. At I_LIM = 1.65 A: V_IMON ≈ 2.38 V typ / 2.52 V max (≤ 3.3 V, comfortable margin; the DS note-3 dead zone near VREFH is not reached in normal operation).
+- Reference: TPS26602 **RTN = shield GND = VSSA** (common ground).
+- Full analysis: `02-analysis/2026-11-30-pta7-imon-adc.md`.
 - **RTN must not be shorted to GND** — this disables the internal reverse-polarity protection and permanently damages the device on a reverse-input event
 
 ### Backup Battery
