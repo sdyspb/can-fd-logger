@@ -13,6 +13,52 @@ The system is powered from a single **12 V DC source** delivered through the onb
 
 > **Note:** Ensure the Type-C PD source can supply enough current for the Sige7 plus all four CAN FD shields. A 12 V / 3 A (36 W) PD source is recommended as a minimum.
 
+### Primary Input Protection (TPS26602 eFuse)
+
+The main power input (9–18 V automotive range) is protected by a **TI TPS26602** (60 V, 2 A industrial eFuse, auto-retry fault response, fixed 38 V OVP clamp). Datasheet: `hardware/pdf/prot/TPS26600PWPR-C544399.pdf` (SLVSDG2G, TPS2660x family).
+
+Design requirements:
+
+| Parameter | Value |
+| :--- | :--- |
+| Input voltage range | 9…18 V |
+| Current limit | 1.65 A (selected 1.64 A) |
+| UVLO setpoint | 8 V (below 9 V minimum) |
+| OVP setpoint | 24 V (above 18 V maximum, below the 38 V clamp) |
+| Current monitor | 3.3 V ADC, full range up to 2 A |
+
+Calculated resistor values (1 % series):
+
+| Resistor | Connection | Value | Result |
+| :--- | :--- | :--- | :--- |
+| **R1** | IN → UVLO | **511 kΩ** | V_UV ≈ 7.9 V (worst case 8.15 V < 9 V) |
+| **R2** | UVLO → OVP | **60.4 kΩ** | — |
+| **R3** | OVP → RTN | **30.1 kΩ** | V_OV ≈ 23.8 V (worst case 23.4 V > 18 V) |
+| **R_ILIM** | ILIM → RTN | **7.31 kΩ** | I_LIM = 12 kΩ / 7.31 kΩ = 1.64 A (spec ±5 %: 1.56…1.72 A) |
+| **R_IMON** | IMON → RTN (to ADC) | **18 kΩ** | at 2 A: 2.82 V typ / 3.06 V (max gain) ≤ 3.3 V |
+
+Formulas (datasheet eq. 9–13):
+
+- `R_ILIM = 12 kΩ / I_LIM`
+- `V_UV = V_UVLOR · (R2+R3)/(R1+R2+R3)`; `V_OV = V_OVPR · (R1+R2+R3)/R3`; pin thresholds `V_UVLOR = V_OVPR = 1.19 V` (min 1.175 / 1.17, max 1.225 / 1.225)
+- `V_IMON = I_OUT · GAIN_IMON · R_IMON`; GAIN = 72 / 78.28 (typ) / 85 µA/A over 0.1…2 A
+- Power-fail detection: `V_PFAIL = 0.925 · V_UV`
+
+ADC conversion: `I = V_ADC / (78.28 µA/A × 18 kΩ) ≈ 0.71 · V_ADC [A]`; full 3.3 V ≈ 2.34 A (typ gain). Offset at I < 50 mA ≈ 36 mV (2 µA × 18 kΩ).
+
+Checks:
+
+- Divider string current at 9 V: ≈ 15 µA ≥ 4 µA (20× the 100 nA UVLO/OVP pin leakage)
+- R_ILIM = 7.31 kΩ ≥ 5.36 kΩ (the 2.35 A maximum-current limit) — OK
+- IMON linear range: min(V_IN − 1.5, 4 V) = 4 V > 3.06 V at 9 V input — OK
+
+Supporting components (TI typical application, fig. 50):
+
+- R_FLT (FLT → RTN) = 100 kΩ, C_IN = 1 µF, C_dVdT = 2.2 µF, C_OUT = 2.2 mF
+- MODE → RTN (TPS26602: circuit-breaker with auto-retry)
+- IMON: **no bypass capacitor** (keeps monitoring delay low); add a series **100 kΩ** between IMON and the ADC input (limits current through the ADC ESD structures under reverse-polarity fault)
+- **RTN must not be shorted to GND** — this disables the internal reverse-polarity protection and permanently damages the device on a reverse-input event
+
 ### Backup Battery
 
 <img width="1410" height="536" alt="image" src="https://github.com/user-attachments/assets/a9b7cd65-26f3-442c-b7eb-eccedd8e6975" />
