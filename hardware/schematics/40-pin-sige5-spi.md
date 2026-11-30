@@ -26,3 +26,15 @@ Fixed 2026-11-29 (owner decision).
 | 21  | 1_B1    | SPI4_MISO_M0   |
 | 23  |  1_B3   | SPI4_CLK_M0   |
 | 24  |  1_B4   | SPI4_CSN0_M0   |
+
+## I2C — reserved (optional EEPROM)
+
+40-pin positions 3/5 carry a complete I2C bus — **I2C5_M0**
+(GPIO3_B4 SDA / GPIO3_B3 SCL). Reserved for an optional small EEPROM holding
+the board serial number and revision, to be read by the SBC when needed
+(same 40-pin positions as on the Sige7).
+
+| 40-pin | GPIO | Signal       |
+| :---: | :---: | :--- |
+| 3 | 3_B4 | I2C5_SDA_M0 |
+| 5 | 3_B3 | I2C5_SCL_M0 |

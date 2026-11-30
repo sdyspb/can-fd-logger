@@ -12,7 +12,7 @@
 - 8 × FLEXCAN (1 × Wakeup + 7 × standard)
 - 1 × RGMII → 1000Base-T1 Ethernet
 - 1 × UART (debug console)
-- 1 × I2C (system EEPROM)
+- 1 × I2C (I2C1, зарезервирована — без встроенной EEPROM в этой ревизии)
 - 1 × SPI (NOR Flash)
 - SWD / JTAG debug connector
 - Три регулятора: 12 V → 5 V / 3.3 V / 1.6 V
@@ -33,6 +33,7 @@
 
 - **SPI** — шилд выступает как SPI-устройство на 40-pin GPIO заголовке SBC. **Зафиксирован (2026-11-29):** со стороны FC7300 — **FCSPI0 (ALT4)** (единственный FCSPI, работающий в Standby, домен PD0), со стороны SBC — **Sige7: SPI0_M2** / **Sige5 (reference): SPI4_M0** (те же 40-pin позиции 19/21/23/24)
 - **Ethernet (1000Base-T1)** — шилд подключается по RGMII / 1000Base-T1 к SBC
+- **I2C (40-pin, пин 3/5)** — зарезервирована под опциональную небольшую EEPROM (серийный номер + номер ревизии платы), читаемую SBC: **Sige7: I2C7_M3** (GPIO4_B3 SDA / GPIO4_B2 SCL) / **Sige5 (reference): I2C5_M0** (GPIO3_B4 SDA / GPIO3_B3 SCL). Встроенной EEPROM на шилде FC7300 в этой ревизии нет (решение владельца 2026-11-30)
 
 Схемы этапа 2:
 
@@ -41,11 +42,11 @@
 | [`40-pin-sige7-spi.md`](40-pin-sige7-spi.md) | Распиновка 40-pin заголовка Sige7 под SPI-интерфейсы (SPI0, SPI1, SPI3) |
 | [`spi-wiring-40pin-sige7.md`](spi-wiring-40pin-sige7.md) | Адаптерная плата для подключения 4 × CAN FD шилдов (MCP251xFD) к Sige7 по SPI: pin mapping, Device Tree, jumper config |
 | [`40-pin-sige5-spi.md`](40-pin-sige5-spi.md) | Распиновка 40-pin заголовка Sige5 под SPI-интерфейсы (reference, SPI4) |
-| [`can-wakeup.md`](can-wakeup.md) | Реализация пробуждения RK3588 по CAN-шине через `/IRQ` MCP2518FD на GPIO0 (PMUIO) |
+| [`can-wakeup.md`](can-wakeup.md) | Пробуждение SBC от шилда FC7300: FCUART1_TX → 40-pin пин 10 (UART2_RX_M0 / GPIO0_B6, PMUIO), импульс 5–10 мс |
 | [`system_controller.md`](system_controller.md) | RP2040 как always-on системный контроллер: питание, ignition, battery, power sequencing |
 
-> **Примечание:** файлы `40-pin-sige7-spi.md`, `spi-wiring-40pin-sige7.md`, `40-pin-sige5-spi.md`
-> и `can-wakeup.md` описывают подключение **Waveshare 2-CH CAN FD HAT** (MCP2518FD) —
+> **Примечание:** файлы `40-pin-sige7-spi.md`, `spi-wiring-40pin-sige7.md`
+> и `40-pin-sige5-spi.md` описывают подключение **Waveshare 2-CH CAN FD HAT** (MCP2518FD) —
 > это промежуточное решение до готовности собственного шилда FC7300.
 > После завершения этапа 1 эти схемы будут заменены на подключение шилда FC7300
 > по SPI или Ethernet.
@@ -61,5 +62,5 @@
 | [`40-pin-sige7-spi.md`](40-pin-sige7-spi.md) | 2 | 40-pin Sige7 SPI pinout (SPI0 / SPI1 / SPI3) |
 | [`spi-wiring-40pin-sige7.md`](spi-wiring-40pin-sige7.md) | 2 | Адаптер 4 × MCP251xFD shields → Sige7 40-pin (pin map, DT, jumpers) |
 | [`40-pin-sige5-spi.md`](40-pin-sige5-spi.md) | 2 | 40-pin Sige5 SPI pinout (reference) |
-| [`can-wakeup.md`](can-wakeup.md) | 2 | Wake-up RK3588 по CAN через MCP2518FD `/IRQ` на GPIO0 |
+| [`can-wakeup.md`](can-wakeup.md) | 2 | Пробуждение SBC от шилда FC7300: FCUART1_TX → 40-pin пин 10 (GPIO0_B6, PMUIO) |
 | [`system_controller.md`](system_controller.md) | 2 | RP2040 always-on controller: power sequencing, ignition, battery |

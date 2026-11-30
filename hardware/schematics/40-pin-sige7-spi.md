@@ -45,3 +45,16 @@ Fixed 2026-11-29 (owner decision).
 | 16  | 3-A4 | SPI4_CS1     |
 | 27  | 4-C6 | SPI3_CLK_M0  |
 | 28  | 4-C5 | SPI3_MOSI    |
+
+## I2C — reserved (optional EEPROM)
+
+40-pin positions 3/5 carry a complete I2C bus — **I2C7_M3**
+(GPIO4_B3 SDA / GPIO4_B2 SCL). Reserved for an optional small EEPROM holding
+the board serial number and revision, to be read by the SBC when needed.
+The FC7300 shield carries **no** on-board EEPROM in this revision
+(owner decision 2026-11-30).
+
+| 40-pin | GPIO | Signal       |
+| :---: | :---: | :--- |
+| 3 | 4_B3 | I2C7_SDA_M3 |
+| 5 | 4_B2 | I2C7_SCL_M3 |
