@@ -44,7 +44,7 @@ can-fd-logger/
 │
 ├── images/                    # enclosure renders
 │
-└── mechanical/                # 3D models: PCB (step), multilock assembly (SolidWorks)
+└── mechanical/                # 3D models: file table with links to GitHub Releases (the models live in releases)
 ```
 
 ## Status
