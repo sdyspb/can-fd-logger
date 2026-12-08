@@ -22,10 +22,11 @@ protection and the power tree, connected to the SBC through the 40-pin header.
 - Transceiver `VBAT` is wired **directly to the 12 V rail** — CAN bus wakeup stays available in any sleep state
 - CAN line protection: SM24CANB-02HTG-L (×8), ESDA05CP (×12), BAT54, SMBJ20A, SMCJ18CA
 
-### Ethernet — 1000Base-T1
+### Ethernet — 1000Base-T and 1000Base-T1
 
-- PHY: **RTL8211FI-CG**, T1 line interface: LPJG0926HENL
-- Interface to the FC7300: RGMII + SMI (MDC/MDIO)
+- **1000Base-T (standard):** RTL8211FI-CG PHY — RJ45 interface
+- **1000Base-T1 (single pair):** LPJG0926HENL line interface
+- Both interfaces connect to the FC7300 via RGMII + SMI (MDC/MDIO)
 
 ### SBC interface (40-pin header J7, DS1023-2X20)
 

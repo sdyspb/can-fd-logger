@@ -12,15 +12,33 @@ debugging, and reverse engineering.
 
 ## Hardware
 
-- Compute (SBC): **ArmSom Sige5** (RK3576) — primary; **ArmSom Sige7** (RK3588) — backup; Armbian (Linux)
-- CAN interface: custom **FC7300 CAN-FD Shield Rev1.0** around the Flagchip **FC7300F8MDT** (BGA320) — 8 CAN FD channels (1 wake-up + 7 standard), 1000Base-T1 Ethernet, TE Multilock connectors
-- System controller: always-on **RP2040** MCU — ignition monitoring, power sequencing, battery management (planned)
-- Storage: SBC eMMC + M.2 NVMe/SATA (RAID-10 option) as the main storage; shield buffer — microSD slot + 64 GB SD NAND (autonomous logging while the SBC is off)
-- Power: 12 V automotive input — eFuse protection (TPS26600, 38 V OVP, auto-retry) + USB-C PD 12 V (CH221K), ORing to the combined rail; LiFePO4 backup battery (UPS, planned)
-- Options: GNSS, 4G/5G modem, display
+The logger combines a custom **CAN-FD Shield Rev1.0** (Flagchip FC7300 — 8× CAN FD, dual Ethernet,
+on-board buffering) with an **ArmSoM SBC** running Armbian (Linux): the shield provides the CAN
+interface and autonomous logging, the SBC provides compute, main storage and host connectivity.
 
-> Hardware details, schematics and the specifications live in [`hardware/`](hardware/README.md).
-> Solutions: [CAN-FD Shield Rev1.0](hardware/shield-rev1.0-spec.md) · [SBC + Shield assembly](hardware/sbc-shield-rev1.0-spec.md) · [BOM](hardware/bom/can-fd-logger-rev1.0-specification.xlsx)
+### Key features
+
+- **8× CAN FD** — 1× wake-up (CAN0) + 7× standard, TJA1043/TJA1042 transceivers, 2× TE Multilock connectors, ESD-protected lines
+- **Dual Ethernet** — 1000Base-T (standard, RJ45) + 1000Base-T1 (single pair) on the shield
+- **Autonomous buffering** — 64 GB SD NAND + microSD slot on the shield: logging continues while the SBC is off; NOR Flash (firmware) + I2C EEPROM (serial number / revision)
+- **12 V automotive power** — eFuse input protection (38 V OVP, auto-retry) + USB-C PD 12 V sink, ORing; LiFePO4 UPS (planned)
+- **SBC** — ArmSoM Sige5 (RK3576, primary) / Sige7 (RK3588, backup); eMMC + M.2 NVMe/SATA main storage (RAID-10 option)
+- **SBC ↔ shield link** — 40-pin header: SPI transport, CAN-bus wake-up from deep sleep, voltage/current monitoring, 5× PWM/IRQ
+- **On-board controls** — 4 user buttons (reset / ISP / NMI / user), 3 status LEDs, JTAG/SWD debug
+- **Options** — GNSS, 4G/5G modem, display; always-on RP2040 system controller (planned)
+
+### Quick specs
+
+| | CAN-FD Shield Rev1.0 | Logger device (SBC + shield) |
+| :--- | :--- | :--- |
+| Controller / SoC | Flagchip FC7300F8MDT (BGA320) | ArmSoM Sige5 (RK3576) primary / Sige7 (RK3588) backup — Armbian (Linux) |
+| CAN FD | 8× channels (1× wake-up + 7× standard) | via the shield |
+| Ethernet | 1000Base-T (RJ45) + 1000Base-T1 (single pair) | + SBC onboard Ethernet |
+| Storage | 64 GB SD NAND + microSD + NOR Flash + EEPROM | eMMC + M.2 NVMe/SATA (RAID-10 option) |
+| Power | 12 V: eFuse + USB-C PD 12 V, ORing; onboard UPS boost | 12 V automotive input + LiFePO4 UPS (planned) |
+| Controls / extras | 4 user buttons, 3 status LEDs, JTAG/SWD | GNSS, 4G/5G modem, display (options) |
+
+> Full documentation: [shield specification](hardware/shield-rev1.0-spec.md) · [SBC + shield assembly](hardware/sbc-shield-rev1.0-spec.md) · [BOM](hardware/bom/can-fd-logger-rev1.0-specification.xlsx) — details and schematics in [`hardware/`](hardware/README.md).
 
 ## CANFD Shield PCB structure
 

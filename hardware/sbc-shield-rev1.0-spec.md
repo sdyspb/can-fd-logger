@@ -31,7 +31,8 @@ this document covers only what the SBC and the assembly add.
 - The shield storage (microSD + 64 GB SD NAND) is the autonomous buffer and OTA image storage while the SBC is off (see the shield specification)
 
 ### Host interfaces and options
-- Onboard Ethernet, display output (HDMI / MIPI-DSI), USB, WiFi/BT
+- Ethernet: SBC onboard ports in addition to the shield's 1000Base-T (RJ45) / 1000Base-T1
+- Display output (HDMI / MIPI-DSI), USB, WiFi/BT
 - **GNSS** (UART/USB) — position + time source
 - **4G/5G modem** (M.2/USB) — remote upload
 - Time: the SBC hosts the RTC function (SBC on-board RTC or the shield's FC7300 RTC as the low-power timebase); GNSS for synchronization
