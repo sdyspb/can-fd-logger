@@ -27,35 +27,20 @@ debugging, and reverse engineering.
 ## Repository layout
 
 ```structure
-can-logger/
+can-fd-logger/
 ├── README.md
 ├── LICENSE
 │
 ├── hardware/
-│   ├── README.md              # selected boards, modules, links
-│   ├── specifications.md      # specifications (components and modules)
-│   ├── schematics/            # FC7300 HAT, SBC, power and wake-up
-│   ├── pinout/                # FC7300 BGA320 pinout (vendor mux + per-bank sheets)
-│   └── pdf/                   # reference PDFs (SBC boards, demo boards, transceivers)
+│   ├── README.md              # hardware index
+│   ├── specifications.md      # components and modules (selection notes, sources)
+│   ├── pdf/                   # reference PDFs (SBC boards, FC7300 demo boards, components)
+│   ├── pinout/                # FC7300 BGA320 pinout tables (vendor xlsx)
+│   └── schematics/            # FC7300 HAT, power, SBC SPI, wake-up, storage, RP2040
 │
-├── firmware/
-│   ├── overlays/              # device tree overlays (can, nvme, rtc, gnss)
-│   └── armbianEnv.txt         # Armbian config
+├── images/                    # enclosure renders
 │
-├── software/
-│   ├── src/                   # logger source code
-│   ├── services/              # systemd units
-│   ├── config/                # configuration files
-│   └── scripts/               # install.sh, setup.sh
-│
-├── mechanical/
-│   ├── enclosure/             # enclosure (scad + stl/step)
-│   └── mounts/                # mounting brackets
-│
-└── docs/
-    ├── assembly.md            # how to assemble
-    ├── installation.md        # how to install in a vehicle
-    └── troubleshooting.md
+└── mechanical/                # enclosure: drawings (DXF/7z/step), layout notes
 ```
 
 ## Status
