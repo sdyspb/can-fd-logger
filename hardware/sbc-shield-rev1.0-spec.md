@@ -2,7 +2,7 @@
 
 Device-level specification of the **SBC + CAN-FD Shield Rev1.0** assembly.
 
-The shield's own features (8× CAN FD, 1000Base-T1, on-board storage, input
+The shield's own features (8× CAN FD, 1000Base-T Ethernet, on-board storage, input
 protection, power tree, debug) are specified in
 [`shield-rev1.0-spec.md`](shield-rev1.0-spec.md) and are **not repeated here** —
 this document covers only what the SBC and the assembly add.
@@ -31,7 +31,7 @@ this document covers only what the SBC and the assembly add.
 - The shield storage (microSD + 64 GB SD NAND) is the autonomous buffer and OTA image storage while the SBC is off (see the shield specification)
 
 ### Host interfaces and options
-- Ethernet: SBC onboard ports in addition to the shield's 1000Base-T (RJ45) / 1000Base-T1
+- Ethernet: SBC onboard ports in addition to the shield's 1000Base-T (RJ45)
 - Display output (HDMI / MIPI-DSI), USB, WiFi/BT
 - **GNSS** (UART/USB) — position + time source
 - **4G/5G modem** (M.2/USB) — remote upload

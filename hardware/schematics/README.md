@@ -10,7 +10,7 @@ Development of the custom 8-channel CAN FD shield around the
 **Flagchip FC7300F8MDT** controller (BGA320). The shield includes:
 
 - 8 × FLEXCAN (1 × Wakeup + 7 × standard)
-- 1 × RGMII → 1000Base-T1 Ethernet
+- 1 × RGMII → 1000Base-T Ethernet
 - 1 × UART (debug console)
 - 1 × I2C (I2C1, reserved — no on-board EEPROM in this revision)
 - 1 × SPI (NOR Flash)
@@ -33,7 +33,7 @@ Connection of the finished FC7300 shield to the SBC — **ArmSom Sige5**
 (RK3576, primary) or **ArmSom Sige7** (RK3588, backup). Two transport options:
 
 - **SPI** — the shield acts as an SPI device on the SBC 40-pin GPIO header. On the FC7300 side: **FCSPI0 (ALT4)** (the only FCSPI that works in Standby, PD0 domain); on the SBC side: **Sige5 (primary): SPI4_M0** / **Sige7 (backup): SPI0_M2** (the same 40-pin positions 19/21/23/24)
-- **Ethernet (1000Base-T1)** — the shield connects to the SBC over RGMII / 1000Base-T1
+- **Ethernet (1000Base-T)** — the shield connects to the SBC over RGMII / 1000Base-T
 - **I2C (40-pin, pin 3/5)** — reserved for an optional small EEPROM (board serial number + revision) read by the SBC: **Sige5 (primary): I2C4_M3** (GPIO3_B7 SDA / GPIO3_C0 SCL; on the V1.3 schematic the bus is switched «CHOOSE ONE» between the 40-pin and MIPI CSI3) / **Sige7 (backup): I2C7_M3** (GPIO4_B3 SDA / GPIO4_B2 SCL). No on-board EEPROM on the FC7300 shield in this revision
 
 Stage 2 documents:

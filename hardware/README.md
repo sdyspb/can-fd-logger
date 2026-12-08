@@ -41,4 +41,4 @@ Hardware design files, component selection, and assembly references for the CAN 
 - DNP parts are listed in a separate `DNP` table at the bottom (same columns);
   the section is kept in the file even when empty.
 - Thin borders on all sides, font: GOST type B.
-- The FC7300 CAN FD HAT provides 8 channels: 1 wake-up (`FLEXCAN0`) + 7 standard, plus 1000Base-T1 Ethernet (RGMII).
+- The FC7300 CAN FD HAT provides 8 channels: 1 wake-up (`FLEXCAN0`) + 7 standard, plus 1000Base-T Ethernet (RGMII).

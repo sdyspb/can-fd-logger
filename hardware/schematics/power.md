@@ -175,7 +175,7 @@ The FC7300 CAN FD shield (8-CH) is powered by three on-board regulators fed dire
 | Rail | Regulator | Load on shield |
 | :--- | :--- | :--- |
 | **5 V / 3 A** | Buck (12 V → 5 V) | CAN transceivers (IO), RGB LED |
-| **3.3 V / 3 A** | Buck (12 V → 3.3 V) | 1000Base-T1 Ethernet PHY, NOR Flash and remaining peripheral, **input of the 1.6 V regulator** |
+| **3.3 V / 3 A** | Buck (12 V → 3.3 V) | 1000Base-T Ethernet PHY, NOR Flash and remaining peripheral, **input of the 1.6 V regulator** |
 | **1.6 V / 3 A** | Low-noise LDO / Buck (3.3 V → 1.6 V) | FC7300F8MDT core (`uC`) |
 
 ```mermaid
@@ -186,7 +186,7 @@ flowchart LR
     REG5 --> CAN["CAN transceivers<br/>(IO)"]
     REG5 --> RGB["RGB LED"]
 
-    REG33 --> ETH["1000Base-T1<br/>Ethernet PHY"]
+    REG33 --> ETH["1000Base-T<br/>Ethernet PHY"]
     REG33 --> FLASH["NOR Flash"]
     REG33 --> PERI["Other<br/>peripheral"]
     REG33 --> REGLDO["Buck/LDO 3.3V → 1.6V / 3A"]

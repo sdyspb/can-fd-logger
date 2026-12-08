@@ -12,14 +12,14 @@ debugging, and reverse engineering.
 
 ## Hardware
 
-The logger combines a custom **CAN-FD Shield Rev1.0** (Flagchip FC7300 — 8× CAN FD, dual Ethernet,
+The logger combines a custom **CAN-FD Shield Rev1.0** (Flagchip FC7300 — 8× CAN FD, 1000Base-T Ethernet,
 on-board buffering) with an **ArmSoM SBC** running Armbian (Linux): the shield provides the CAN
 interface and autonomous logging, the SBC provides compute, main storage and host connectivity.
 
 ### Key features
 
 - **8× CAN FD** — 1× wake-up (CAN0) + 7× standard, TJA1043/TJA1042 transceivers, 2× TE Multilock connectors, ESD-protected lines
-- **Dual Ethernet** — 1000Base-T (standard, RJ45) + 1000Base-T1 (single pair) on the shield
+- **Ethernet** — 1000Base-T (standard, RJ45) on the shield; 1000Base-T1 (single pair) — option via PHY replacement
 - **Autonomous buffering** — 64 GB SD NAND + microSD slot on the shield: logging continues while the SBC is off; NOR Flash (firmware) + I2C EEPROM (serial number / revision)
 - **12 V automotive power** — eFuse input protection (38 V OVP, auto-retry) + USB-C PD 12 V sink, ORing; LiFePO4 UPS (planned)
 - **SBC** — ArmSoM Sige5 (RK3576, primary) / Sige7 (RK3588, backup); eMMC + M.2 NVMe/SATA main storage (RAID-10 option)
@@ -33,7 +33,7 @@ interface and autonomous logging, the SBC provides compute, main storage and hos
 | :--- | :--- | :--- |
 | Controller / SoC | Flagchip FC7300F8MDT (BGA320) | ArmSoM Sige5 (RK3576) primary / Sige7 (RK3588) backup — Armbian (Linux) |
 | CAN FD | 8× channels (1× wake-up + 7× standard) | via the shield |
-| Ethernet | 1000Base-T (RJ45) + 1000Base-T1 (single pair) | + SBC onboard Ethernet |
+| Ethernet | 1000Base-T (RJ45); T1 (single pair) — option via PHY replacement | + SBC onboard Ethernet |
 | Storage | 64 GB SD NAND + microSD + NOR Flash + EEPROM | eMMC + M.2 NVMe/SATA (RAID-10 option) |
 | Power | 12 V: eFuse + USB-C PD 12 V, ORing; onboard UPS boost | 12 V automotive input + LiFePO4 UPS (planned) |
 | Controls / extras | 4 user buttons, 3 status LEDs, JTAG/SWD | GNSS, 4G/5G modem, display (options) |

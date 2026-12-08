@@ -2,7 +2,7 @@
 
 Custom 8-channel CAN FD shield around the **Flagchip FC7300F8MDT** (order code
 `FC7300F8MDT2A320T1B`, BGA320). The shield is a self-contained CAN FD
-interface: CAN transceivers, 1000Base-T1 Ethernet, on-board storage, input
+interface: CAN transceivers, 1000Base-T Ethernet, on-board storage, input
 protection and the power tree, connected to the SBC through the 40-pin header.
 
 - Block diagram: [`schematics/can-fd-logger-rev1.0.svg`](schematics/can-fd-logger-rev1.0.svg)
@@ -22,11 +22,11 @@ protection and the power tree, connected to the SBC through the 40-pin header.
 - Transceiver `VBAT` is wired **directly to the 12 V rail** — CAN bus wakeup stays available in any sleep state
 - CAN line protection: SM24CANB-02HTG-L (×8), ESDA05CP (×12), BAT54, SMBJ20A, SMCJ18CA
 
-### Ethernet — 1000Base-T and 1000Base-T1
+### Ethernet — 1000Base-T
 
 - **1000Base-T (standard):** RTL8211FI-CG PHY — RJ45 interface
-- **1000Base-T1 (single pair):** LPJG0926HENL line interface
-- Both interfaces connect to the FC7300 via RGMII + SMI (MDC/MDIO)
+- Interface to the FC7300: RGMII + SMI (MDC/MDIO)
+- **Option:** 1000Base-T1 (single pair) — via PHY replacement
 
 ### SBC interface (40-pin header J7, DS1023-2X20)
 

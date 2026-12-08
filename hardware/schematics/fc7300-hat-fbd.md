@@ -5,7 +5,7 @@ interfaces carried out on the shield and how they are connected to the
 **Flagchip FC7300F8MDT** controller (BGA320):
 
 - **8 × CAN FD** — CAN0 (PTE21/PTE22) is the wakeup-capable channel; CAN1–CAN7 are standard channels;
-- **1 × RGMII** — 1000Base-T1 Ethernet, with SMI (MDC/MDIO) PHY management;
+- **1 × RGMII** — 1000Base-T Ethernet, with SMI (MDC/MDIO) PHY management;
 - **NOR Flash on FCSPI2** — CS / MISO / CLK / MOSI;
 - **I2C1** — reserved bus, no on-board device in this revision;
 - **UART1** — debug console (TX/RX);
