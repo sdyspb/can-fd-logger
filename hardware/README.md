@@ -7,6 +7,7 @@ Hardware design files, component selection, and assembly references for the CAN 
 | File / Dir       | Description                                      |
 |------------------|--------------------------------------------------|
 | `specifications.md` | Specifications: components and modules, selection notes and sources |
+| `bom/`          | Bill of materials: [can-fd-logger-rev1.0-specification.xlsx](bom/can-fd-logger-rev1.0-specification.xlsx) |
 | `schematics/`    | Schematics and wiring: [FC7300 HAT](schematics/fc7300-hat-fbd.md), [pinout](schematics/fc7300-hat-pinout.md), [power](schematics/power.md), [SBC SPI](schematics/40-pin-sige7-spi.md), [wake-up](schematics/can-wakeup.md), [RP2040 controller](schematics/system_controller.md) — [index](schematics/README.md) |
 | `pdf/`           | Reference PDFs (SBC boards, FC7300 demo boards, transceivers) |
 
@@ -26,4 +27,14 @@ Hardware design files, component selection, and assembly references for the CAN 
 ## Notes
 
 - Reference schematics and board PDFs are stored under `pdf/`.
+
+## Specification format (`bom/`)
+
+- Row 1: a merged full-width title `CAN-FD-LOGGER Rev1.0 Specification`.
+- Columns: `Ref Designator`, `QTY`, `Value`, `Part Number`.
+- Rows grouped by package size (extracted from the part number), groups ascending;
+  within a group — sorted by `Value` ascending (numeric).
+- DNP parts are listed in a separate `DNP` table at the bottom (same columns);
+  the section is kept in the file even when empty.
+- Thin borders on all sides, font: GOST type B.
 - The FC7300 CAN FD HAT provides 8 channels: 1 wake-up (`FLEXCAN0`) + 7 standard, plus 1000Base-T1 Ethernet (RGMII).

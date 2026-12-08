@@ -34,6 +34,7 @@ can-fd-logger/
 ├── hardware/
 │   ├── README.md              # hardware index
 │   ├── specifications.md      # components and modules (selection notes, sources)
+│   ├── bom/                   # bill of materials (xlsx specification, GOST format)
 │   ├── pdf/                   # reference PDFs (SBC boards, FC7300 demo boards, components)
 │   └── schematics/            # FC7300 HAT, power, SBC SPI, wake-up, storage, RP2040
 │
