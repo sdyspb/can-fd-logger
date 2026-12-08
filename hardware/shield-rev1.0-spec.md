@@ -59,12 +59,13 @@ Details: [`schematics/sd-storage.md`](schematics/sd-storage.md)
 
 ## Power
 
-- **Inputs (OR-ed to the combined 12 V rail, MX74700T ideal diode):**
+- **Inputs (OR-ed to the combined 12 V rail):**
   - 12 V automotive via **Multilock 3 (174049-2)** — through the **TPS26600 eFuse** (TPS2660x family, 60 V, 38 V OVP clamp, auto-retry)
   - **USB Type-C PD, power only** — **CH221K** 12 V sink (Rset 47 kΩ, hardware configuration, no I2C)
 - **Monitoring:** input voltage (PTA6 / ADC2_SE13, 1/9.55 divider) and eFuse current (PTA7 / ADC2_SE11, IMON) — sampled by the FC7300 ADC
 - **Rails:** 5 V / 3.3 V / 1.6 V — SY8388A synchronous bucks; the 1.6 V (V15 core, external V15 mode) is cascaded from 3.3 V
-- **UPS boost:** SGM2576 (LiFePO4 3.2 V → 5 V) for the backup power path
+- **40-pin protection:** the 5 V and 3.3 V voltages on the SBC 40-pin header are protected from overload and reverse current — 2× **SY6280AAC** power distribution switches (overcurrent, short-circuit and reverse-current blocking, output discharge)
+- **UPS (LiFePO4):** planned; the boost stage is not on the board in this revision
 - Details: [`schematics/power.md`](schematics/power.md)
 
 ## Controller resources (summary)

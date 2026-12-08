@@ -40,7 +40,7 @@ this document covers only what the SBC and the assembly add.
 ### Power management
 - SBC power-on/off sequencing — **RP2040**: PWRON pulse for start, graceful `shutdown` via UART for stop, PWRON hold 6 s for emergency
 - Wakeup of the SBC from the CAN bus: shield FC7300 → 40-pin pin 10 (PMUIO, deep-sleep wake-capable) — [`schematics/can-wakeup.md`](schematics/can-wakeup.md)
-- Backup: on main power loss the SBC and the shield keep running from the UPS rail (LiFePO4 → SGM2576 boost on the shield → ORing to the combined rail)
+- Backup: on main power loss the SBC and the shield keep running from the UPS rail (LiFePO4 → boost → ORing to the combined rail; the boost stage is planned)
 
 ## SBC ↔ shield connection (40-pin header J7)
 
@@ -72,6 +72,6 @@ Full allocation: [`schematics/fc7300-hat-pinout.md`](schematics/fc7300-hat-pinou
 ## UPS (backup power)
 
 - LiFePO4 cell 3.2 V / 10 Ah (32 Wh) + CC/CV charger + BMS
-- Boost (SGM2576, on the shield) + ideal-diode ORing to the combined rail
+- Boost stage (planned) + ORing to the combined rail
 - On main power loss the 8 CAN FD channels and the SBC keep running from the battery rail
 - Details: [`schematics/power.md`](schematics/power.md)
