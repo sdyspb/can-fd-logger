@@ -12,17 +12,15 @@ debugging, and reverse engineering.
 
 ## Hardware
 
-- Compute (SBC): [ArmSom Sige7](https://docs.armsom.org/armsom-sige7) — Rockchip RK3588 (ARM64), 8 GB RAM, 2× 2.5 GbE, 40-pin expansion header
-- CAN interface: custom **FC7300 CAN FD HAT** around the Flagchip **FC7300F8MDT** (BGA320) — 8 CAN FD channels (1 wake-up + 7 standard), 1000Base-T1 Ethernet, galvanic isolation
-- System controller: always-on **RP2040** MCU for power sequencing, ignition monitoring and battery management
-- Storage: eMMC and single M.2 NVME / M.2 SATA or RAID-10 array for data reliability
-- RTC
-- GNSS
-- 4G / 5G / LTE modem
-- Display
-- Power: 12 V automotive input with load-dump protection and a LiFePO4 backup battery (UPS, internal or external)
+- Compute (SBC): **ArmSom Sige5** (RK3576) — primary; **ArmSom Sige7** (RK3588) — backup; Armbian (Linux)
+- CAN interface: custom **FC7300 CAN-FD Shield Rev1.0** around the Flagchip **FC7300F8MDT** (BGA320) — 8 CAN FD channels (1 wake-up + 7 standard), 1000Base-T1 Ethernet, TE Multilock connectors
+- System controller: always-on **RP2040** MCU — ignition monitoring, power sequencing, battery management (planned)
+- Storage: SBC eMMC + M.2 NVMe/SATA (RAID-10 option) as the main storage; shield buffer — microSD slot + 64 GB SD NAND (autonomous logging while the SBC is off)
+- Power: 12 V automotive input — eFuse protection (TPS26600, 38 V OVP, auto-retry) + USB-C PD 12 V (CH221K), ORing to the combined rail; LiFePO4 backup battery (UPS, planned)
+- Options: GNSS, 4G/5G modem, display
 
 > Hardware details, schematics and the specifications live in [`hardware/`](hardware/README.md).
+> Solutions: [CAN-FD Shield Rev1.0](hardware/shield-rev1.0-spec.md) · [SBC + Shield assembly](hardware/sbc-shield-rev1.0-spec.md) · [BOM](hardware/bom/can-fd-logger-rev1.0-specification.xlsx)
 
 ## CANFD Shield PCB structure
 
@@ -38,6 +36,8 @@ can-fd-logger/
 ├── hardware/
 │   ├── README.md              # hardware index
 │   ├── specifications.md      # components and modules (selection notes, sources)
+│   ├── shield-rev1.0-spec.md  # CAN-FD Shield Rev1.0 specification
+│   ├── sbc-shield-rev1.0-spec.md  # SBC + shield assembly specification
 │   ├── bom/                   # bill of materials (xlsx specification, GOST format)
 │   ├── pdf/                   # reference PDFs (SBC boards, FC7300 demo boards, components)
 │   └── schematics/            # FC7300 HAT (block diagram SVG), power, SBC SPI, wake-up, storage, RP2040
