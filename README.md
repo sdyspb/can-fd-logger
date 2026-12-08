@@ -24,6 +24,10 @@ debugging, and reverse engineering.
 
 > Hardware details, schematics and the specifications live in [`hardware/`](hardware/README.md).
 
+## CANFD Shield PCB structure
+
+![CANFD Shield PCB structure](hardware/schematics/can-fd-logger-rev1.0.svg)
+
 ## Repository layout
 
 ```structure
@@ -36,7 +40,7 @@ can-fd-logger/
 │   ├── specifications.md      # components and modules (selection notes, sources)
 │   ├── bom/                   # bill of materials (xlsx specification, GOST format)
 │   ├── pdf/                   # reference PDFs (SBC boards, FC7300 demo boards, components)
-│   └── schematics/            # FC7300 HAT, power, SBC SPI, wake-up, storage, RP2040
+│   └── schematics/            # FC7300 HAT (block diagram SVG), power, SBC SPI, wake-up, storage, RP2040
 │
 ├── images/                    # enclosure renders
 │
