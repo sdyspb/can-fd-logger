@@ -7,7 +7,7 @@ Hardware design files, component selection, and assembly references for the CAN 
 | File / Dir       | Description                                      |
 |------------------|--------------------------------------------------|
 | `specifications.md` | Specifications: components and modules, selection notes and sources |
-| `schematics/`    | Schematics and wiring: [FC7300 HAT](schematics/fc7300-hat-fbd.md), [power](schematics/power.md), [SBC SPI](schematics/40-pin-sige7-spi.md), [wake-up](schematics/can-wakeup.md), [RP2040 controller](schematics/system_controller.md) — [index](schematics/README.md) |
+| `schematics/`    | Schematics and wiring: [FC7300 HAT](schematics/fc7300-hat-fbd.md), [pinout](schematics/fc7300-hat-pinout.md), [power](schematics/power.md), [SBC SPI](schematics/40-pin-sige7-spi.md), [wake-up](schematics/can-wakeup.md), [RP2040 controller](schematics/system_controller.md) — [index](schematics/README.md) |
 | `pdf/`           | Reference PDFs (SBC boards, FC7300 demo boards, transceivers) |
 
 ## Modules
