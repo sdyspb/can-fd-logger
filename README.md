@@ -44,7 +44,7 @@ can-fd-logger/
 │
 ├── images/                    # enclosure renders
 │
-└── mechanical/                # enclosure: drawings (DXF/7z/step), layout notes
+└── mechanical/                # 3D models: PCB (step), multilock assembly (SolidWorks)
 ```
 
 ## Status
