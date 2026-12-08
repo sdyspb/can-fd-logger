@@ -52,15 +52,17 @@ Selected: [Armsom Sige7](https://docs.armsom.org/armsom-sige7)
 
 ---
 
-## CAN HAT
+## CAN HAT — Reference
 
-Selected: [2-Channel Isolated CAN FD Expansion HAT](https://www.waveshare.com/2-ch-can-fd-hat.htm?amazon)
+> **Reference only:** this Waveshare shield is **no longer used in the working design** — the working CAN interface is the custom FC7300 HAT (8 channels around the FC7300F8MDT). The description below is kept as a hardware reference.
+
+[2-Channel Isolated CAN FD Expansion HAT](https://www.waveshare.com/2-ch-can-fd-hat.htm?amazon) (Waveshare)
 
 **Purpose:** CAN / CAN FD interface with galvanic isolation.
 
 <img width="495" height="438" alt="image" src="https://github.com/user-attachments/assets/0457def1-a337-4d23-af31-e7c3297d1750" />
 
-## 2-CH CAN FD Shield
+## 2-CH CAN FD Shield (reference)
 
 **Controller:** Microchip MCP2518FD / MCP2517FD
 
@@ -194,7 +196,7 @@ Selected: [2-Channel Isolated CAN FD Expansion HAT](https://www.waveshare.com/2-
 | # | Module       | Part / Model | Qty | Interface   | Source |
 |---|--------------|--------------|-----|-------------|--------|
 | 1 | SBC          | Armsom Sige7 | 1   | —           | Armsom |
-| 2 | CAN HAT      | 2-CH CAN FD HAT | 4   | SPI         | Waveshare    |
+| 2 | CAN HAT (reference) | Waveshare 2-CH CAN FD HAT (MCP2518FD) | — | SPI | Waveshare |
 | 3 | Storage      | TBD          | 1   | PCIe / SATA | TBD    |
 | 4 | RTC          | Integrated          | 1   | I2C         | TBD    |
 | 5 | GNSS         | TBD          | 1   | UART / USB  | TBD    |

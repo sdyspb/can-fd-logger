@@ -11,7 +11,7 @@ The system is powered from a single **12 V DC source** delivered through the onb
 | PD controller | Onboard Sige7 | Handles voltage/current negotiation |
 | Max input current | TBD | Depends on PD source and Sige7 limits |
 
-> **Note:** Ensure the Type-C PD source can supply enough current for the Sige7 plus all four CAN FD shields. A 12 V / 3 A (36 W) PD source is recommended as a minimum.
+> **Note:** Ensure the Type-C PD source can supply enough current for the SBC and the FC7300 shield. A 12 V / 3 A (36 W) PD source is recommended as a minimum.
 
 ### USB PD Receiver (CH221K)
 

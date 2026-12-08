@@ -41,15 +41,8 @@ Stage 2 documents:
 | :--- | :--- |
 | [`40-pin-sige5-spi.md`](40-pin-sige5-spi.md) | 40-pin Sige5 header pinout for the SPI interfaces (primary SBC, SPI4) |
 | [`40-pin-sige7-spi.md`](40-pin-sige7-spi.md) | 40-pin Sige7 header pinout for the SPI interfaces (backup, SPI0, SPI1, SPI3) |
-| [`spi-wiring-40pin-sige7.md`](spi-wiring-40pin-sige7.md) | Adapter board for connecting 4 × CAN FD shields (MCP251xFD) to the Sige7 over SPI: pin mapping, Device Tree, jumper configuration |
 | [`can-wakeup.md`](can-wakeup.md) | SBC wakeup from the FC7300 shield: FCUART1_TX → 40-pin pin 10 (Sige7: UART2_RX_M0/GPIO0_B6, Sige5: UART0_RX_M0/GPIO0_D5 — both PMUIO), 5–10 ms pulse |
 | [`system_controller.md`](system_controller.md) | RP2040 as the always-on system controller: power, ignition, battery, power sequencing |
-
-> **Note:** the files `40-pin-sige7-spi.md`, `spi-wiring-40pin-sige7.md`
-> and `40-pin-sige5-spi.md` describe the connection of the **Waveshare 2-CH CAN FD HAT** (MCP2518FD) —
-> an interim solution until the custom FC7300 shield is ready.
-> After Stage 1 is complete, these schematics will be replaced by the FC7300
-> shield connection over SPI or Ethernet.
 
 ## All files
 
@@ -59,7 +52,6 @@ Stage 2 documents:
 | [`power.md`](power.md) | 1 + 2 | Power: 12 V PD, LiFePO4 UPS, FC7300 shield rails (5 V / 3.3 V / 1.6 V), CAN VBAT + V15 (1.5 V core): V15_CFG / V15_BASE_DRIVER, source modes (external / NPN / LDO), PMC registers, V15_MCU |
 | [`sd-storage.md`](sd-storage.md) | 1 | microSD: the card in SPI mode on FCSPI5 (HS pad, 18.75 MHz), CD detect, ESD; alternative — soldered SD NAND |
 | [`40-pin-sige7-spi.md`](40-pin-sige7-spi.md) | 2 | 40-pin Sige7 SPI pinout (backup, SPI0 / SPI1 / SPI3) |
-| [`spi-wiring-40pin-sige7.md`](spi-wiring-40pin-sige7.md) | 2 | 4 × MCP251xFD shields → Sige7 40-pin adapter (pin map, DT, jumpers) |
 | [`40-pin-sige5-spi.md`](40-pin-sige5-spi.md) | 2 | 40-pin Sige5 SPI pinout (primary SBC, SPI4) |
 | [`can-wakeup.md`](can-wakeup.md) | 2 | SBC wakeup from the FC7300 shield: FCUART1_TX → 40-pin pin 10 (GPIO0_B6, PMUIO) |
 | [`system_controller.md`](system_controller.md) | 2 | RP2040 always-on controller: power sequencing, ignition, battery |
