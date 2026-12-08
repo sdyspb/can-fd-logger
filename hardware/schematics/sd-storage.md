@@ -6,7 +6,7 @@ a removable **microSD** slot (SMT) and a fixed **Nano SD NAND 64 GB** chip
 alternatives are summarized in §8.
 
 > **Target chip:** Flagchip **FC7300F8MDT2A320T1B** (BGA320). Pinout source:
-> [`../pinout/FC7300F8MMDT Pinout_V1.3.xlsx`](../pinout/fc7f8mmdtpinoutv13xlsx).
+> `FC7300F8MDT Pinout_V1.3.xlsx` (vendor file, `Y:\Flagchip\FC7300\`).
 > Vendor document locations: [`../pdf/fc7/docmap.md`](../pdf/fc7docmap.md).
 > Both devices share the 3V3 rail ([`power.md`](power.md)).
 
@@ -45,7 +45,7 @@ Verified against the official FC7300 documentation set (locations per the
 | :--- | :--- | :--- |
 | `FC73 Data Sheet_A4.pdf` (`Y:\Flagchip\FC7`) | Peripherals, timings, electrical parameters | No SDMMC/SDIO/eMMC; «SD» mentions refer to ESD only. SPI interfaces: 8× FCSPI + OSPI |
 | `FC7 Reference Manual_V2.pdf` (ch. 60) | «MSC» peripheral | MSC = Micro Second Channel — control link to an external power switch (FCL/SO/EN[3:0]/SDI[3:0]), not a storage controller |
-| [`../pinout/FC73F8MDT Pinout_V1.XLSX`](../pinout/fc7f8mdtpintoutv13xlsx) | All 320 balls, MUX tables | MSC pins are power control; no SD-card signals |
+| `FC7300F8MDT Pinout_V1.3.xlsx` (vendor, `Y:\Flagchip\FC7300\`) | All 320 balls, MUX tables | MSC pins are power control; no SD-card signals |
 | SDK V2.6.0 (`Example/FC7`) | Drivers, examples | No SDMMC/SDK drivers; FCSPI driver exists (master DMA/interrupt/polling, slave interrupt) |
 | Demo boards V1.0/V2.0 schematics (copies in `hardware/pdf/fc7300/`) | External memory | NOR Flash GD25Q32 (SPI) + EEPROM only; no microSD slot |
 
@@ -183,7 +183,7 @@ Per the datasheet ([`../pdf/nand/MKDN51ZC-C5.pdf`](../pdf/nand/mkdngczc-5398pdf)
 - Max SPI-mode clock is not stated explicitly (up to 208 MHz refers to 4-wire SD mode);
   15 MHz is conservative (verify on a sample, §9 item 1).
 
-LGA pinout sheet: [`../pinout/MKDN51GC-LZCPinout.xlsx`](../pinout/mkgclzcpintoutxlsx).
+LGA pinout sheet: `MKDN512GCL-ZC Pinout.xlsx`.
 
 ### 5.2 Pin functions in SPI mode (datasheet §5)
 
@@ -323,12 +323,12 @@ eMMC/NVMe; the shield storage is the fallback path.
   [`hardware/pdf/microsd/an55-spc-xexspcxg-multimedia-card-via-spi-interface-stmicroelectronics.pdf`](../pdf/microsd/anspxexspcgmultimediacardviaspiinterfacestmicroelectronicspdf).
 - MKDN51ZC-C5.pdf datasheet — sections 5 (SD/SPI pin table + note c: mode selection),
   6.2 (initialization), 8 (power scheme), 10 (reference design: RDAT/RCMD/Rclk/2.2 µF);
-  LGA pinout sheet — `hardware/pint/MKDN51GC-LZCPinout.xlsx`.
+  LGA pinout sheet — `MKDN512GCL-ZC Pinout.xlsx`.
 - Vendor documentation (network directory `Y:\Flagchip\FC7`, map — [`docmap.md`](../pdf/fc7docmapmd)):
   - `FB7 Data Sheet_A4.pdf` — ch. 3 (IO supply), Table 32 (max SCK per pad type).
   - `FC Reference Manual_V2.PDF` — ch. 55 (FCSI: master/slave, PCS, modes, DMA), ch. 60 (MSC — Micro Second Channel).
   - `FA0 Hardware Design Guideline_v0.PDF` — §5.2/5.3 (PD0/PD1 power domains), OSPI vs ENET exclusivity.
-- Local pinout: [`hardware/pint/FB73F8MDTPINOUTV1XLSX`](../pinout/fb7f8mdtpintoutv1xlsx) — FCSPI MUX tables, ball coordinates, pad types, power domains.
+- Local pinout: `FC7300F8MDT Pinout_V1.3.xlsx` — FCSPI MUX tables, ball coordinates, pad types, power domains.
 - SDK v2.6.0 — FCSPI driver/examples (`module_driver_fcspi.c`, `HwA_fcspi.h`), RT-Thread `components/drivers/spi/{spi_dev.c, spi_msd.c}`.
 - [MoarConn guide](https://www.moarconn.com/blog/Micro-SD-Card-Connectors-A-Complete-Guide-to-Pins-SPI-Wiring-and-PCB-Design_b37822) — contact map for connecting a microSD connector in SPI mode.
-- Project pages: [`power.md`](power.md) (3V3 rail: 12 V → 3.3 V buck, 3 A), [`fc73-hat-pinnut.md`](fc7hatpintoutmd), [`../bo.md`](../bodmd).
+- Project pages: [`power.md`](power.md) (3V3 rail: 12 V → 3.3 V buck, 3 A), [`../specifications.md`](../specifications.md).

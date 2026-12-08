@@ -6,7 +6,7 @@ into the content.
 
 **Main source:** the network directory `Y:\Flagchip\FC7300` (the full vendor
 documentation set). **Local copies** — in `hardware\pdf\fc7300\` (demo board
-schematics) and `hardware\pinout\` (pinout).
+schematics).
 
 ## Key documents (current versions)
 
@@ -14,7 +14,7 @@ schematics) and `hardware\pinout\` (pinout).
 | :--- | :--- | :--- |
 | **FC7300 Data Sheet A4** | `Y:\Flagchip\FC7300\FC7300 Data Sheet_A4.pdf` | Chip electrical specifications: abs. max / operating ranges, LDO V25/V15/V11 (Tables 10–12), LVD/HVD, ESD, I/O DC, pin table |
 | **FC7300 Reference Manual V2.3** | `Y:\Flagchip\FC7300\FC7300F8MDQ\FC7300 Reference Manual_V2.3.pdf` (V2.2 — in the root) | Module architecture and registers: power/PMC (ch. 18), FLEXCAN, Ethernet, SPI, I2C, UART, ADC, clocking, boot |
-| **FC7300F8MDT Pinout V1.3** | `Y:\Flagchip\FC7300\FC7300F8MDT Pinout_V1.3.xlsx` + locally in `hardware\pinout\` | BGA320 ball assignments, MUX functions (DEFAULT/ALT0–7), power domains, BGA_mapping |
+| **FC7300F8MDT Pinout V1.3** | `Y:\Flagchip\FC7300\FC7300F8MDT Pinout_V1.3.xlsx` | BGA320 ball assignments, MUX functions (DEFAULT/ALT0–7), power domains, BGA_mapping |
 | **AN0001 Hardware Design Guideline V0.7** | `Y:\Flagchip\FC7300\Application Note\` | Hardware design recommendations: power (incl. V15 NPN mode), peripheral components, strapping pins, layout |
 | **AN0002 SBC适配分析 V0.3** | `Y:\Flagchip\FC7300\Application Note\` (copy in `SCH_PCB_Lib\`) | Analysis of the FC7300 connection to an SBC |
 | **AN0003 LBIST MISR V0.1** | `Y:\Flagchip\FC7300\Application Note\` | LBIST/MISR configuration |
@@ -54,9 +54,7 @@ schematics) and `hardware\pinout\` (pinout).
 | File | Source |
 | :--- | :--- |
 | `FC7300_Demo_Schematic_JL_V2.0.pdf`, `FC7300_Demo_V1.0_Schematic_YT.pdf`, `FC7300_Demo_Board_3D_Top.jpg` | `EVB\` (demo board schematics) |
-| `..\pinout\FC7300F8MDT Pinout_V1.3.xlsx` | `Y:\Flagchip\FC7300` (root) |
-| `..\pinout\fc7300-320-pin-a1.xlsx` | local pinout extraction for the shield (see `pinout-rules-xls.md`) |
-| `..\schematics\fc7300-hat-pinout.md`, `power.md` (V15 section) | analyses based on the pinout/documentation |
+| `..\schematics\power.md` (V15 section) | analysis based on the pinout/documentation |
 
 > ⚠️ Versions: for a specific task, always use the **newest** version of the
 > document from the list above (e.g. RM V2.3 > V2.2; AN0001 V0.7 > EVB V0.3;

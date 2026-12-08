@@ -22,7 +22,7 @@ debugging, and reverse engineering.
 - Display
 - Power: 12 V automotive input with load-dump protection and a LiFePO4 backup battery (UPS, internal or external)
 
-> Hardware details, pinouts, schematics and the specifications live in [`hardware/`](hardware/README.md).
+> Hardware details, schematics and the specifications live in [`hardware/`](hardware/README.md).
 
 ## Repository layout
 
@@ -35,7 +35,6 @@ can-fd-logger/
 │   ├── README.md              # hardware index
 │   ├── specifications.md      # components and modules (selection notes, sources)
 │   ├── pdf/                   # reference PDFs (SBC boards, FC7300 demo boards, components)
-│   ├── pinout/                # FC7300 BGA320 pinout tables (vendor xlsx)
 │   └── schematics/            # FC7300 HAT, power, SBC SPI, wake-up, storage, RP2040
 │
 ├── images/                    # enclosure renders

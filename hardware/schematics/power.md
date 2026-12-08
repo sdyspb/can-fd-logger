@@ -335,7 +335,7 @@ Schematics `FC7300_Demo_Schematic_JL_V2.0` / `FC7300_Demo_V1.0_Schematic_YT`
 | FC7300 Data Sheet A4 | `Y:\Flagchip\FC7300\` | §3.8 PMC Internal LDO (Tables 10–12), Tables 2–3 (abs. max / operating), §3.5 (LVD/HVD V15), pin table (p63) |
 | FC7300 Reference Manual V2.3 | `Y:\Flagchip\FC7300\FC7300F8MDQ\` (V2.2 — at the root) | p189 — NPN/PMIC selection for V15; p329–330 — PMC: V15_CFG / V15_CTRL_EN / V15_STATUS, LVSCR register |
 | AN0001 Hardware Design Guideline V0.7 | `Y:\Flagchip\FC7300\Application Note\` | p3 — NPN mode topology, Rbase, NPN; p14 — notes on V15_CFG / V15_BASE_DRIVER |
-| FC7300F8MDT Pinout_V1.3.xlsx | `hardware\pinout\` (copy in `Y:\Flagchip\FC7300\`) | sheets `Pinout_FC7300F8MDT`, `BGA_mapping` — ball coordinates |
+| FC7300F8MDT Pinout_V1.3.xlsx | `Y:\Flagchip\FC7300\` | sheets `Pinout_FC7300F8MDT`, `BGA_mapping` — ball coordinates |
 | Demo schematics JL V2.0 / YT V1.0 | `hardware\pdf\fc7300\` | sheet `02A_FC7300_PWR` — V15_MCU rail, buck 1.65 V |
 
 ### Design Considerations
