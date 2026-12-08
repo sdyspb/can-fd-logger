@@ -32,8 +32,10 @@ Hardware design files, component selection, and assembly references for the CAN 
 
 - Row 1: a merged full-width title `CAN-FD-LOGGER Rev1.0 Specification`.
 - Columns: `Ref Designator`, `QTY`, `Value`, `Part Number`.
-- Rows grouped by package size (extracted from the part number), groups ascending;
-  within a group — sorted by `Value` ascending (numeric).
+- Rows sorted by component type (reference designator prefix: C, CR, D, FB, J, L,
+  P, Q, R, SW, U, X) — one type per group, types are not mixed;
+  within a type — grouped by package size (extracted from the part number),
+  groups ascending; within a size group — sorted by `Value` ascending (numeric).
 - DNP parts are listed in a separate `DNP` table at the bottom (same columns);
   the section is kept in the file even when empty.
 - Thin borders on all sides, font: GOST type B.
