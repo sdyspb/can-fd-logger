@@ -22,7 +22,7 @@ debugging, and reverse engineering.
 - Display
 - Power: 12 V automotive input with load-dump protection and a LiFePO4 backup battery (UPS, internal or external)
 
-> Hardware details, pinouts, schematics and the bill of materials live in [`hardware/`](hardware/README.md).
+> Hardware details, pinouts, schematics and the specifications live in [`hardware/`](hardware/README.md).
 
 ## Repository layout
 
@@ -33,7 +33,7 @@ can-logger/
 │
 ├── hardware/
 │   ├── README.md              # selected boards, modules, links
-│   ├── bom.md                 # bill of materials
+│   ├── specifications.md      # specifications (components and modules)
 │   ├── schematics/            # FC7300 HAT, SBC, power and wake-up
 │   ├── pinout/                # FC7300 BGA320 pinout (vendor mux + per-bank sheets)
 │   └── pdf/                   # reference PDFs (SBC boards, demo boards, transceivers)

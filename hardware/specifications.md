@@ -1,6 +1,6 @@
-# Bill of Materials
+# Specifications
 
-Component and module breakdown for the CAN Logger.
+Component and module specification for the CAN Logger.
 Each section describes one part: purpose, selection notes, and source.
 Full summary table at the end.
 

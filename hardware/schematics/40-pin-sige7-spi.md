@@ -16,8 +16,6 @@ is **FCSPI0 (ALT4)** — the only FCSPI instance working in Standby (PD0 domain)
 | 24 | 1_B4 | SPI0_CS0_M2 | FCSPI0_PCS0 | B1 / PTG21 |
 | 26 | 1_B5 | SPI0_CS1_M2 | — (spare CS) | — |
 
-Fixed 2026-11-29 (owner decision).
-
 ### SPI0
 | Pin | GPIO | Name     |
 |-----|------|------------|
@@ -51,8 +49,7 @@ Fixed 2026-11-29 (owner decision).
 40-pin positions 3/5 carry a complete I2C bus — **I2C7_M3**
 (GPIO4_B3 SDA / GPIO4_B2 SCL). Reserved for an optional small EEPROM holding
 the board serial number and revision, to be read by the SBC when needed.
-The FC7300 shield carries **no** on-board EEPROM in this revision
-(owner decision 2026-11-30).
+The FC7300 shield carries **no** on-board EEPROM in this revision.
 
 | 40-pin | GPIO | Signal       |
 | :---: | :---: | :--- |

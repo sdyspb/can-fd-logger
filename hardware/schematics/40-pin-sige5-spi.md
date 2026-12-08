@@ -3,7 +3,7 @@
 <img width="1434" height="719" alt="image" src="https://github.com/user-attachments/assets/ca39d058-0bdc-4a0b-8b8d-bd94b41f5e81" />
 
 > **Sige5 = RK3576** (the Sige7 is an RK3588 — different SoC, different 40-pin wiring).
-> **Primary SBC: Sige5; Sige7 — backup** (owner decision 2026-11-30).
+> **Primary SBC: Sige5; Sige7 — backup**.
 > 40-pin map verified against the V1.3 schematic
 > (`hardware/pdf/sbc/armsom-sige5-1v3_Sch.pdf`) and the ArmSoM documentation.
 > 40-pin positions 11/13/15/26/32 are **NC** on the Sige5.
@@ -21,11 +21,6 @@ working in Standby, PD0 domain):
 | 21 | 4_C6 | SPI4_MISO_M0 | FCSPI0_SIN | C2 / PTG22 |
 | 23 | 4_C7 | SPI4_CLK_M0 | FCSPI0_SCK | F5 / PTG23 |
 | 24 | 4_C4 | SPI4_CSN0_M0 | FCSPI0_PCS0 | B1 / PTG21 |
-
-Fixed 2026-11-29 (owner decision). GPIO labels corrected 2026-11-30 per the
-V1.3 schematic (previously copied from the Sige7: 1_B2/1_B1/1_B3/1_B4 — wrong
-for the RK3576; the 40-pin positions and the SPI4_M0 signals were always
-correct, so the transport decision is unchanged).
 
 ### SPI4
 | Pin | GPIO | Name     |

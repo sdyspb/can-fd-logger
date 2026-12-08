@@ -1,66 +1,65 @@
 # Schematics
 
-Описание существующих схем проекта. Проект делится на **два этапа**:
+Descriptions of the project schematics. The project is split into **two stages**:
 
-## Этапы проекта
+## Project stages
 
-### Этап 1 — Шилд на FC7300 (Stage 1)
+### Stage 1 — the FC7300 shield
 
-Разработка собственного 8-канального CAN FD шилда вокруг контроллера **Flagchip FC7300F8MDT**
-(BGA320). Шилд содержит:
+Development of the custom 8-channel CAN FD shield around the
+**Flagchip FC7300F8MDT** controller (BGA320). The shield includes:
 
 - 8 × FLEXCAN (1 × Wakeup + 7 × standard)
 - 1 × RGMII → 1000Base-T1 Ethernet
 - 1 × UART (debug console)
-- 1 × I2C (I2C1, зарезервирована — без встроенной EEPROM в этой ревизии)
+- 1 × I2C (I2C1, reserved — no on-board EEPROM in this revision)
 - 1 × SPI (NOR Flash)
 - SWD / JTAG debug connector
-- Три регулятора: 12 V → 5 V / 3.3 V / 1.6 V
-- CAN `VBAT` напрямую от 12 V (wake-up)
+- Three regulators: 12 V → 5 V / 3.3 V / 1.6 V
+- CAN `VBAT` directly from 12 V (wake-up)
 
-Схемы этапа 1:
+Stage 1 documents:
 
-| Файл | Содержание |
+| File | Contents |
 | :--- | :--- |
-| [`fc7300-hat-fbd.md`](fc7300-hat-fbd.md) | Диаграмма подключения всех интерфейсов к FC7300F8MDT (CAN, RGMII, SPI, I2C, UART, SWD/JTAG, RESET/ISP) |
-| [`fc7300-hat-pinout.md`](fc7300-hat-pinout.md) | Полный пинаут BGA320 под шилд (англ.): активные интерфейсы, MUX-режимы, домены питания, отладочные сигналы; доп. интерфейсы 40-pin для суб-шилдов (I2C UPS, пара ADC, 5 GPIO с PWM/IRQ) |
-| [`power.md`](power.md) | Схема питания шилда: 12 V → 5 V / 3.3 V / 1.6 V (три регулятора), CAN VBAT, опция UPS от LiFePO4 + секция «V15 Core Supply Configuration» (V15_CFG / V15_BASE_DRIVER, три режима источника: внешний / NPN / внутр. LDO, PMC-регистры, V15_MCU; включена в `power.md` с 2026-11-29) |
-| [`sd-storage.md`](sd-storage.md) | microSD на шилде: анализ (SDMMC/SDIO в FC7300 нет) и подключение карты в SPI-режиме к FCSPI5 |
+| [`fc7300-hat-fbd.md`](fc7300-hat-fbd.md) | Diagram of all interfaces connected to the FC7300F8MDT (CAN, RGMII, SPI, I2C, UART, SWD/JTAG, RESET/ISP) |
+| [`power.md`](power.md) | Shield power schematic: 12 V → 5 V / 3.3 V / 1.6 V (three regulators), CAN VBAT, optional LiFePO4 UPS + the «V15 Core Supply Configuration» section (V15_CFG / V15_BASE_DRIVER, three source modes: external / NPN / internal LDO, PMC registers, V15_MCU) |
+| [`sd-storage.md`](sd-storage.md) | microSD on the shield: analysis (the FC7300 has no SDMMC/SDIO) and the card wired in SPI mode to FCSPI5 |
 
-### Этап 2 — Подключение шилда к одноплатнику (Stage 2)
+### Stage 2 — connecting the shield to the SBC
 
-Подключение готового шилда FC7300 к SBC **ArmSom Sige7** (RK3588). Два варианта транспорта:
+Connection of the finished FC7300 shield to the SBC — **ArmSom Sige5**
+(RK3576, primary) or **ArmSom Sige7** (RK3588, backup). Two transport options:
 
-- **SPI** — шилд выступает как SPI-устройство на 40-pin GPIO заголовке SBC. **Зафиксирован (2026-11-29):** со стороны FC7300 — **FCSPI0 (ALT4)** (единственный FCSPI, работающий в Standby, домен PD0), со стороны SBC — **Sige5 (основной): SPI4_M0** / **Sige7 (резерв): SPI0_M2** (те же 40-pin позиции 19/21/23/24)
-- **Ethernet (1000Base-T1)** — шилд подключается по RGMII / 1000Base-T1 к SBC
-- **I2C (40-pin, пин 3/5)** — зарезервирована под опциональную небольшую EEPROM (серийный номер + номер ревизии платы), читаемую SBC: **Sige5 (основной): I2C4_M3** (GPIO3_B7 SDA / GPIO3_C0 SCL; на схеме V1.3 шина переключается «CHOOSE ONE» между 40-pin и MIPI CSI3) / **Sige7 (резерв): I2C7_M3** (GPIO4_B3 SDA / GPIO4_B2 SCL). Встроенной EEPROM на шилде FC7300 в этой ревизии нет (решение владельца 2026-11-30)
+- **SPI** — the shield acts as an SPI device on the SBC 40-pin GPIO header. On the FC7300 side: **FCSPI0 (ALT4)** (the only FCSPI that works in Standby, PD0 domain); on the SBC side: **Sige5 (primary): SPI4_M0** / **Sige7 (backup): SPI0_M2** (the same 40-pin positions 19/21/23/24)
+- **Ethernet (1000Base-T1)** — the shield connects to the SBC over RGMII / 1000Base-T1
+- **I2C (40-pin, pin 3/5)** — reserved for an optional small EEPROM (board serial number + revision) read by the SBC: **Sige5 (primary): I2C4_M3** (GPIO3_B7 SDA / GPIO3_C0 SCL; on the V1.3 schematic the bus is switched «CHOOSE ONE» between the 40-pin and MIPI CSI3) / **Sige7 (backup): I2C7_M3** (GPIO4_B3 SDA / GPIO4_B2 SCL). No on-board EEPROM on the FC7300 shield in this revision
 
-Схемы этапа 2:
+Stage 2 documents:
 
-| Файл | Содержание |
+| File | Contents |
 | :--- | :--- |
-| [`40-pin-sige5-spi.md`](40-pin-sige5-spi.md) | Распиновка 40-pin заголовка Sige5 под SPI-интерфейсы (основной SBC, SPI4) |
-| [`40-pin-sige7-spi.md`](40-pin-sige7-spi.md) | Распиновка 40-pin заголовка Sige7 под SPI-интерфейсы (резерв, SPI0, SPI1, SPI3) |
-| [`spi-wiring-40pin-sige7.md`](spi-wiring-40pin-sige7.md) | Адаптерная плата для подключения 4 × CAN FD шилдов (MCP251xFD) к Sige7 по SPI: pin mapping, Device Tree, jumper config |
-| [`can-wakeup.md`](can-wakeup.md) | Пробуждение SBC от шилда FC7300: FCUART1_TX → 40-pin пин 10 (Sige7: UART2_RX_M0/GPIO0_B6, Sige5: UART0_RX_M0/GPIO0_D5 — оба PMUIO), импульс 5–10 мс |
-| [`system_controller.md`](system_controller.md) | RP2040 как always-on системный контроллер: питание, ignition, battery, power sequencing |
+| [`40-pin-sige5-spi.md`](40-pin-sige5-spi.md) | 40-pin Sige5 header pinout for the SPI interfaces (primary SBC, SPI4) |
+| [`40-pin-sige7-spi.md`](40-pin-sige7-spi.md) | 40-pin Sige7 header pinout for the SPI interfaces (backup, SPI0, SPI1, SPI3) |
+| [`spi-wiring-40pin-sige7.md`](spi-wiring-40pin-sige7.md) | Adapter board for connecting 4 × CAN FD shields (MCP251xFD) to the Sige7 over SPI: pin mapping, Device Tree, jumper configuration |
+| [`can-wakeup.md`](can-wakeup.md) | SBC wakeup from the FC7300 shield: FCUART1_TX → 40-pin pin 10 (Sige7: UART2_RX_M0/GPIO0_B6, Sige5: UART0_RX_M0/GPIO0_D5 — both PMUIO), 5–10 ms pulse |
+| [`system_controller.md`](system_controller.md) | RP2040 as the always-on system controller: power, ignition, battery, power sequencing |
 
-> **Примечание:** файлы `40-pin-sige7-spi.md`, `spi-wiring-40pin-sige7.md`
-> и `40-pin-sige5-spi.md` описывают подключение **Waveshare 2-CH CAN FD HAT** (MCP2518FD) —
-> это промежуточное решение до готовности собственного шилда FC7300.
-> После завершения этапа 1 эти схемы будут заменены на подключение шилда FC7300
-> по SPI или Ethernet.
+> **Note:** the files `40-pin-sige7-spi.md`, `spi-wiring-40pin-sige7.md`
+> and `40-pin-sige5-spi.md` describe the connection of the **Waveshare 2-CH CAN FD HAT** (MCP2518FD) —
+> an interim solution until the custom FC7300 shield is ready.
+> After Stage 1 is complete, these schematics will be replaced by the FC7300
+> shield connection over SPI or Ethernet.
 
-## Все файлы
+## All files
 
-| Файл | Этап | Описание |
+| File | Stage | Description |
 | :--- | :---: | :--- |
-| [`fc7300-hat-fbd.md`](fc7300-hat-fbd.md) | 1 | Диаграмма интерфейсов FC7300F8MDT (CAN, RGMII, SPI, I2C, UART, SWD, RESET) |
-| [`fc7300-hat-pinout.md`](fc7300-hat-pinout.md) | 1 | Пинаут BGA320 для шилда (англ.): MUX, домены, отладка, доп. интерфейсы 40-pin |
-| [`power.md`](power.md) | 1 + 2 | Питание: 12 V PD, LiFePO4 UPS, FC7300 shield rails (5 V / 3.3 V / 1.6 V), CAN VBAT + V15 (1.5 V core): V15_CFG / V15_BASE_DRIVER, режимы источника (внешний / NPN / LDO), PMC-регистры, V15_MCU |
-| [`sd-storage.md`](sd-storage.md) | 1 | microSD: SPI-режим карты на FCSPI5 (HS pad, 18.75 МГц), CD-детект, ESD; альтернатива — паянная SD NAND |
-| [`40-pin-sige7-spi.md`](40-pin-sige7-spi.md) | 2 | 40-pin Sige7 SPI pinout (резерв, SPI0 / SPI1 / SPI3) |
-| [`spi-wiring-40pin-sige7.md`](spi-wiring-40pin-sige7.md) | 2 | Адаптер 4 × MCP251xFD shields → Sige7 40-pin (pin map, DT, jumpers) |
-| [`40-pin-sige5-spi.md`](40-pin-sige5-spi.md) | 2 | 40-pin Sige5 SPI pinout (основной SBC, SPI4) |
-| [`can-wakeup.md`](can-wakeup.md) | 2 | Пробуждение SBC от шилда FC7300: FCUART1_TX → 40-pin пин 10 (GPIO0_B6, PMUIO) |
+| [`fc7300-hat-fbd.md`](fc7300-hat-fbd.md) | 1 | FC7300F8MDT interface diagram (CAN, RGMII, SPI, I2C, UART, SWD, RESET) |
+| [`power.md`](power.md) | 1 + 2 | Power: 12 V PD, LiFePO4 UPS, FC7300 shield rails (5 V / 3.3 V / 1.6 V), CAN VBAT + V15 (1.5 V core): V15_CFG / V15_BASE_DRIVER, source modes (external / NPN / LDO), PMC registers, V15_MCU |
+| [`sd-storage.md`](sd-storage.md) | 1 | microSD: the card in SPI mode on FCSPI5 (HS pad, 18.75 MHz), CD detect, ESD; alternative — soldered SD NAND |
+| [`40-pin-sige7-spi.md`](40-pin-sige7-spi.md) | 2 | 40-pin Sige7 SPI pinout (backup, SPI0 / SPI1 / SPI3) |
+| [`spi-wiring-40pin-sige7.md`](spi-wiring-40pin-sige7.md) | 2 | 4 × MCP251xFD shields → Sige7 40-pin adapter (pin map, DT, jumpers) |
+| [`40-pin-sige5-spi.md`](40-pin-sige5-spi.md) | 2 | 40-pin Sige5 SPI pinout (primary SBC, SPI4) |
+| [`can-wakeup.md`](can-wakeup.md) | 2 | SBC wakeup from the FC7300 shield: FCUART1_TX → 40-pin pin 10 (GPIO0_B6, PMUIO) |
 | [`system_controller.md`](system_controller.md) | 2 | RP2040 always-on controller: power sequencing, ignition, battery |

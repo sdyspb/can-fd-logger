@@ -17,7 +17,7 @@ The system is powered from a single **12 V DC source** delivered through the onb
 
 USB Type-C PD negotiation is performed by a **WCH CH221K** (USB PD 3.0 protocol receiver, up to 100 W, SOT23-6). Datasheet: `hardware/pdf/chrg-pd/ch224a-C42459160.pdf` (V2.0; covers the CH224Q/A/K/D + CH221K family, replaces the old `ch224.pdf`).
 
-Configuration (owner decision 2026-11-30): **single-resistor (hardware) mode only** — the CH221K (unlike the CH224A) has **no I2C interface** and no DP/DM pins; the requested voltage is fixed by Rset, **no FC7300 pins are required**.
+Configuration: **single-resistor (hardware) mode only** — the CH221K (unlike the CH224A) has **no I2C interface** and no DP/DM pins; the requested voltage is fixed by Rset, **no FC7300 pins are required**.
 
 | Item | Value |
 | :--- | :--- |
@@ -29,7 +29,7 @@ Configuration (owner decision 2026-11-30): **single-resistor (hardware) mode onl
 
 Absolute maximum (DS §8.1.2): VDD −0.5…5.8 V, CC1/CC2 −0.5…8 V, PG −0.5…13.5 V, CFG ≤ VDD + 0.5 V, −40…105 °C, 250 mW.
 
-> **Note (vs CH224A):** no I2C on the CH221K — the FCIIC0 pads **PTA2/PTA3 are not used and remain free**; FCIIC0 is still brought out on PTE19/PTE20 for the 40-pin UPS I2C (`fc7300-hat-pinout.md` §5.1).
+> **Note (vs CH224A):** no I2C on the CH221K — the FCIIC0 pads **PTA2/PTA3 are not used and remain free**; FCIIC0 is still brought out on PTE19/PTE20 for the 40-pin UPS I2C.
 
 ### Primary Input Protection (TPS26602 eFuse)
 
@@ -77,16 +77,15 @@ Supporting components (TI typical application, fig. 50):
 - MODE → RTN (TPS26602: circuit-breaker with auto-retry)
 - IMON: **no bypass capacitor** (keeps monitoring delay low); add a series **100 kΩ** between IMON and the ADC input (limits current through the ADC ESD structures under reverse-polarity fault)
 
-**IMON to FC7300 ADC — pin and input network (2026-11-30, owner-confirmed):**
+**IMON to FC7300 ADC — pin and input network:**
 
-- **PTA7** (BGA M20 / LQFP 103), DEFAULT function = **ADC2_SE11**; `PORT_PCR` MUX = DEFAULT. Pin allocation recorded in the common table `fc7300-hat-pinout.md` §1 (since 2026-11-30). Alternatives (not selected): PTC30 (L20), PTC29 (M16), PTC9 (M15), PTA17 (K18) — free ADC2_SE pads; PTA6 (L18) has been assigned to the 5 V converter input monitor (VIN_ADC, below).
+- **PTA7** (BGA M20 / LQFP 103), DEFAULT function = **ADC2_SE11**; `PORT_PCR` MUX = DEFAULT. PTA6 (L18) is used for the 5 V converter input monitor (VIN_ADC, below).
 - Input network at PTA7: **100 kΩ series** (IMON side, per TI DS §9.3.5.4) + **100 nF to GND at the ADC input** (10 nF for a faster response). The cap sits on the PTA7 side of the series resistor, not at the IMON pin → the "no bypass capacitor on IMON" requirement is preserved. RC ≈ 18 kΩ × 100 nF ≈ 1.8 ms (10 nF ≈ 180 µs) — acceptable for eFuse current monitoring. The cap also provides the low-impedance sampling node assumed by the FC7300 ADC spec (source ≈ 100 Ω + 100 nF, DS note 1).
 - Analog power (prerequisite for any FC7300 ADC use): VDDA / VREFH / VSSA / VREFL (pins H9/H8/J8/K8, N11/N12/N13/M13) from the **3.3 V rail**; all analog supplies shorted on the PCB (DS notes 3/4); VREFH = VDDA = 3.3 V → full scale 3.3 V. At I_LIM = 1.65 A: V_IMON ≈ 2.38 V typ / 2.52 V max (≤ 3.3 V, comfortable margin; the DS note-3 dead zone near VREFH is not reached in normal operation).
 - Reference: TPS26602 **RTN = shield GND = VSSA** (common ground).
-- Full analysis: `02-analysis/2026-11-30-pta7-imon-adc.md`.
 - **RTN must not be shorted to GND** — this disables the internal reverse-polarity protection and permanently damages the device on a reverse-input event
 
-**5 V converter input voltage monitor (PTA6) (owner decision 2026-12-01):**
+**5 V converter input voltage monitor (PTA6):**
 
 Measured point: input of the 5 V buck (12 V → 5 V), **after the TPS26602 eFuse** (automotive 9–18 V, range up to 20 V).
 
@@ -108,7 +107,6 @@ Measured point: input of the 5 V buck (12 V → 5 V), **after the TPS26602 eFuse
 - R_V3 (100 kΩ series) limits the current through the ADC ESD structures under fault (same rationale as the IMON 100 kΩ). The 10 nF cap provides the low-impedance sampling node assumed by the FC7300 ADC spec.
 - ADC-input RC ≈ 86 kΩ (Thévenin) × 10 nF ≈ 0.86 ms — acceptable for supply monitoring. Bus load ≈ 524 kΩ (≈ 38 µA at 20 V).
 - ADC input voltage: 5 V → **0.52 V**; 12 V → **1.26 V**; 20 V → **2.09 V**; 24 V (eFuse OVP) → **2.51 V**; 38 V (clamped) → ≈ **3.04 V**. 12-bit resolution ≈ 7.7 mV at the input.
-- Full analysis: `02-analysis/2026-12-01-pta6-vin-adc.md`.
 
 ### Backup Battery
 
@@ -224,8 +222,6 @@ flowchart LR
 >   pull the other down. The 1.6 V rail follows the 3.3 V rail (cascaded).
 
 ## V15 Core Supply Configuration (FC7300F8MDT)
-
-> Merged from `v15_mcu-config.md` (2026-11-29; original file deleted).
 
 Function of the **V15_CFG** and **V15_BASE_DRIVER** pins and the options for
 configuring the core power supply **V15** (the **V15_MCU** rail on the FC7300
