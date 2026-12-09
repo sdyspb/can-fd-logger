@@ -15,8 +15,8 @@ protection and the power tree, connected to the SBC through the 40-pin header.
 
 | Channel | FC7300 pins | Transceiver | Notes |
 | :--- | :--- | :--- | :--- |
-| **CAN0 (wakeup)** | PTE21 / PTE22 (FLEXCAN0, PD0) | TJA1043T-1J | Wakeup-capable: the PD0 domain stays active in deep sleep; CAN0_INH tied Low |
-| **CAN1–CAN7** | PTE6/PTE2, PTD16/PTD15, PTA31/PTB18, PTC8/PTB17, PTC13/PTC12, PTC19/PTC24, PTD25/PTB10 | TJA1042T-3-1J | Common CAN_INH inhibit line (PTE26) |
+| **CAN0 (wakeup)** | PTE21 / PTE22 (FLEXCAN0, PD0) | TJA1043T-1J | Wakeup-capable: the PD0 domain stays active in deep sleep; EN/STBN/WAKE controlled from the FC7300, INH status monitor on PTE26 (PD0) |
+| **CAN1–CAN7** | PTE6/PTE2, PTD16/PTD15, PTA31/PTB18, PTC8/PTB17, PTC13/PTC12, PTC19/PTC24, PTD25/PTB10 | TJA1042T-3-1J | STB = 10 kΩ → GND (Normal mode, always enabled); per-channel STB control proposed (7 × GPIO A10–A16, not implemented) |
 
 - Connectors: 2× **TE Multilock 174049-2** — Multilock 1 (CAN0–CAN3), Multilock 2 (CAN4–CAN7)
 - Transceiver `VBAT` is wired **directly to the 12 V rail** — CAN bus wakeup stays available in any sleep state
@@ -45,7 +45,7 @@ protection and the power tree, connected to the SBC through the 40-pin header.
 | NOR Flash | FCSPI2 | GD25Q32ESIGR (32 Mbit) | Firmware / configuration |
 | microSD slot | FCSPI5 (SPI mode) | 5031821852 | Removable buffered logging |
 | Nano SD NAND | FCSPI6 (SPI mode) | MKDN512GCL-ZC (64 GB) | Fixed buffer / OTA images |
-| I2C EEPROM | I2C1 (PTB5 SDA / PTB30 SCL) | BL24C32F-RRRC (32 Kbit) | Board serial number / revision |
+| I2C EEPROM | 40-pin SBC I2C (pins 3/5) | BL24C32F-RRRC (32 Kbit) | Board serial number / revision |
 
 Details: [`schematics/sd-storage.md`](schematics/sd-storage.md)
 

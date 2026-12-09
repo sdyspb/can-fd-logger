@@ -31,9 +31,9 @@ Absolute maximum (DS §8.1.2): VDD −0.5…5.8 V, CC1/CC2 −0.5…8 V, PG −0
 
 > **Note (vs CH224A):** no I2C on the CH221K — the FCIIC0 pads **PTA2/PTA3 are not used and remain free**; FCIIC0 is still brought out on PTE19/PTE20 for the 40-pin UPS I2C.
 
-### Primary Input Protection (TPS26602 eFuse)
+### Primary Input Protection (TPS26600 eFuse)
 
-The main power input (9–18 V automotive range) is protected by a **TI TPS26602** (60 V, 2 A industrial eFuse, auto-retry fault response, fixed 38 V OVP clamp). Datasheet: `hardware/pdf/prot/TPS26600PWPR-C544399.pdf` (SLVSDG2G, TPS2660x family).
+The main power input (9–18 V automotive range) is protected by a **TI TPS26600** (TPS26600PWPR, 60 V, 2 A industrial eFuse, auto-retry fault response, fixed 38 V OVP clamp). Datasheet: `hardware/pdf/prot/TPS26600PWPR-C544399.pdf` (SLVSDG2G, TPS2660x family).
 
 Design requirements:
 
@@ -74,20 +74,20 @@ Checks:
 Supporting components (TI typical application, fig. 50):
 
 - R_FLT (FLT → RTN) = 100 kΩ, C_IN = 1 µF, C_dVdT = 2.2 µF, C_OUT = 2.2 mF
-- MODE → RTN (TPS26602: circuit-breaker with auto-retry)
+- MODE → RTN (TPS26600: circuit-breaker with auto-retry)
 - IMON: **no bypass capacitor** (keeps monitoring delay low); add a series **100 kΩ** between IMON and the ADC input (limits current through the ADC ESD structures under reverse-polarity fault)
 
 **IMON to FC7300 ADC — pin and input network:**
 
 - **PTA7** (BGA M20 / LQFP 103), DEFAULT function = **ADC2_SE11**; `PORT_PCR` MUX = DEFAULT. PTA6 (L18) is used for the 5 V converter input monitor (VIN_ADC, below).
-- Input network at PTA7: **100 kΩ series** (IMON side, per TI DS §9.3.5.4) + **100 nF to GND at the ADC input** (10 nF for a faster response). The cap sits on the PTA7 side of the series resistor, not at the IMON pin → the "no bypass capacitor on IMON" requirement is preserved. RC ≈ 18 kΩ × 100 nF ≈ 1.8 ms (10 nF ≈ 180 µs) — acceptable for eFuse current monitoring. The cap also provides the low-impedance sampling node assumed by the FC7300 ADC spec (source ≈ 100 Ω + 100 nF, DS note 1).
+- Input network at PTA7: **100 kΩ series** (IMON side, per TI DS §9.3.5.4) + **10 nF to GND at the ADC input**. The cap sits on the PTA7 side of the series resistor, not at the IMON pin → the "no bypass capacitor on IMON" requirement is preserved. RC ≈ 18 kΩ × 10 nF ≈ 180 µs — acceptable for eFuse current monitoring. The cap also provides the low-impedance sampling node assumed by the FC7300 ADC spec (source ≈ 100 Ω + 100 nF, DS note 1).
 - Analog power (prerequisite for any FC7300 ADC use): VDDA / VREFH / VSSA / VREFL (pins H9/H8/J8/K8, N11/N12/N13/M13) from the **3.3 V rail**; all analog supplies shorted on the PCB (DS notes 3/4); VREFH = VDDA = 3.3 V → full scale 3.3 V. At I_LIM = 1.65 A: V_IMON ≈ 2.38 V typ / 2.52 V max (≤ 3.3 V, comfortable margin; the DS note-3 dead zone near VREFH is not reached in normal operation).
-- Reference: TPS26602 **RTN = shield GND = VSSA** (common ground).
+- Reference: TPS26600 **RTN = shield GND = VSSA** (common ground).
 - **RTN must not be shorted to GND** — this disables the internal reverse-polarity protection and permanently damages the device on a reverse-input event
 
 **5 V converter input voltage monitor (PTA6):**
 
-Measured point: input of the 5 V buck (12 V → 5 V), **after the TPS26602 eFuse** (automotive 9–18 V, range up to 20 V).
+Measured point: input of the 5 V buck (12 V → 5 V), **after the TPS26600 eFuse** (automotive 9–18 V, range up to 20 V).
 
 - **PTA6** (BGA L18), DEFAULT function = **ADC2_SE13**; `PORT_PCR` MUX = DEFAULT. Free in the FBD; same ADC2 block as PTA7 (IMON). VDDA/VREFH from the 3.3 V rail (full scale 3.3 V) — already provided for IMON. The ADC works in WAIT/STOP (not STANDBY) — monitoring continues in the logger's sleep state.
 - Input divider (1 % resistors), total attenuation **K ≈ 0.1046 (1/9.55)**:

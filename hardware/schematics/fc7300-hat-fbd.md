@@ -7,7 +7,7 @@ interfaces carried out on the shield and how they are connected to the
 - **8 × CAN FD** — CAN0 (PTE21/PTE22) is the wakeup-capable channel; CAN1–CAN7 are standard channels;
 - **1 × RGMII** — 1000Base-T Ethernet, with SMI (MDC/MDIO) PHY management;
 - **NOR Flash on FCSPI2** — CS / MISO / CLK / MOSI;
-- **I2C1** — reserved bus, no on-board device in this revision;
+- **I2C1** — SDA (V4/PTB5) free, SCL pad not available in this revision (V5 = PHY interrupt), no on-board device;
 - **UART1** — debug console (TX/RX);
 - **FCSPI0 (ALT4)** — Stage-2 SBC transport (CS / SCK / MISO / MOSI);
 - **JTAG/SWD** — debug port (CLK / DIO / TDI / TDO);
@@ -42,7 +42,7 @@ graph LR
     subgraph ETH_Stack [RGMII Ethernet]
         RGMII_TX[RGMII TX lines<br>PTC2, PTD7, PTD6, PTD5<br>TX_EN: PTD12, TX_CLK: PTD11]:::eth
         SMI_MGMT[SMI PHY control<br>MDC: PTE8, MDIO: PTB4]:::eth
-        RGMII_RX[RGMII RX lines<br>PTC1, PTC0, PTD9, PTB23<br>RX_DV: PTD8, RX_CLK: PTD10]:::eth
+        RGMII_RX[RGMII RX lines<br>PTC1, PTC0, PTD9, PTC15<br>RX_DV: PTD8, RX_CLK: PTD10]:::eth
     end
 
     %% -------------------------------------------------------------
@@ -55,7 +55,7 @@ graph LR
     %% -------------------------------------------------------------
     subgraph PERI_Stack [Board peripherals]
         SPI_FLASH[NOR Flash SPI2<br>L3: PTE11 CS / L2: PTE10 MISO<br>M1: PTE13 CLK / M2: PTA25 MOSI]:::peri
-        I2C1_RSV["I2C1 — reserved, no on-board EEPROM in this revision<br>V4: PTB5 SDA / V5: PTB30 SCL"]:::peri
+        I2C1_RSV["I2C1 — reserved, no on-board EEPROM in this revision<br>V4: PTB5 SDA (free) / V5: PTB30 → PHY INTB"]:::peri
         UART_CONS[UART1 console<br>D2: PTA18 TX / D3: PTA19 RX]:::peri
         SBC_SPI["SBC transport (Stage 2) FCSPI0 ALT4<br>B1: PTG21 CS / F5: PTG23 SCK<br>C2: PTG22 MISO / A2: PTF23 MOSI"]:::peri
     end

@@ -8,12 +8,12 @@ The full list of hardware interfaces included in the architecture of the board u
 - **1 × FLEXCAN** with wakeup support (Wakeup CANFD)
 - **7 × FLEXCAN** standard (plain CANFD channels)
 - **1 × UART** (dedicated debug console on the FCUART1 module; the TX line is also the SBC wakeup line via the 40-pin header, see `can-wakeup.md`)
-- **1 × I2C** (I2C1) — reserved bus: no on-board EEPROM in this revision
+- **1 × I2C** (I2C1) — SDA (V4/PTB5) free, SCL pad not available in this revision (V5 = PHY interrupt); no on-board EEPROM
 - **1 × USB PD receiver (CH221K)** — hardware configuration only (Rset = 47 kΩ = 12 V), **no I2C, no FC7300 pins**
-- **2 × ADC**: PTA7 = ADC2_SE11 — TPS26602 IMON current monitor; PTA6 = ADC2_SE13 — 5 V buck input voltage monitor, 5–20 V through a 1/9.55 divider
+- **2 × ADC**: PTA7 = ADC2_SE11 — TPS26600 IMON current monitor; PTA6 = ADC2_SE13 — 5 V buck input voltage monitor, 5–20 V through a 1/9.55 divider
 - **1 × SPI** (FCSPI2 interface for external non-volatile NOR Flash)
 - **1 × NMI_b** (non-maskable interrupt input, PTA11)
-- **1 × CAN_INH** (PTE26, PD0 — common CAN1–7 transceiver inhibit; CAN0_INH tied Low — see §5.1)
+- **CAN transceiver control** — CAN0 (TJA1043): EN (PTA30), STBN (PTB20), WAKE (PTB19) from the FC7300, INH status monitor on PTE26 (PD0); CAN1–7 (TJA1042): STB = 10 kΩ → GND (Normal mode, always enabled) — see §5.1
 
 > ⚠️ **Warning:** This interface set fully covers the technical requirements. All other on-chip blocks (the remaining ADC channels, comparators, FTU/eFTU/TPU timers, and the LIN, SENT, MSC and SDDF interfaces) are not brought out to the shield connectors and are clock-gated to minimize power consumption. Exception: two ADC pads (PTA7 — IMON monitor, PTA6 — input voltage monitor).
 
@@ -24,11 +24,10 @@ The full list of hardware interfaces included in the architecture of the board u
 | **DEBUG CONSOLE (UART1)** | | | | | **Carried over from Rev1** |
 | FCUART1_TX | **D2** | PTA18 | ALT3 (0x3) | PD1 / Normal | Debug console TX line; on the SBC 40-pin — the wakeup line (pin 10; Sige7: GPIO0_B6, Sige5: GPIO0_D5), see [`can-wakeup.md`](can-wakeup.md). |
 | FCUART1_RX | **D3** | PTA19 | ALT3 (0x3) | PD1 / Normal | Debug console RX line. |
-| **I2C1 — RESERVED** | | | | | **No on-board EEPROM in this revision** |
-| FCIIC1_SDA | **V4** | PTB5 | ALT3 (0x3) | VDD_HV_B / Normal | I2C data line. Not connected in this revision; external pull-up required when used. |
-| FCIIC1_SCL | **V5** | PTB30 | ALT3 (0x3) | VDD_HV_B / Normal | I2C clock line. Not connected in this revision; external pull-up required when used. |
-| **POWER MONITORING (IMON ADC)** | | | | | **TPS26602 eFuse current monitor** |
-| IMON_ADC | **M20** | PTA7 | DEFAULT (0x0) | not listed in Pinout_V1.3 / Normal | ADC2_SE11. TPS26602 IMON (R_IMON = 18 kΩ) → PTA7 with a 100 kΩ series resistor + 100 nF to GND at the ADC input (no direct bypass cap on the IMON pin). VDDA/VREFH from the 3.3 V rail (full scale 3.3 V). Details: `power.md` (§Primary Input Protection).
+| **I2C1 — RESERVED** | | | | | **No on-board EEPROM in this revision; SCL pad not available (V5 = PHY interrupt)** |
+| FCIIC1_SDA | **V4** | PTB5 | ALT3 (0x3) | VDD_HV_B / Normal | I2C data line. Not connected in this revision; external pull-up required when used. No SCL pad in this revision — the V5 ball is assigned to the PHY interrupt (see RGMII section). |
+| **POWER MONITORING (IMON ADC)** | | | | | **TPS26600 eFuse current monitor** |
+| IMON_ADC | **M20** | PTA7 | DEFAULT (0x0) | not listed in Pinout_V1.3 / Normal | ADC2_SE11. TPS26600 IMON (R_IMON = 18 kΩ) → PTA7 with a 100 kΩ series resistor + 10 nF to GND at the ADC input (no direct bypass cap on the IMON pin). VDDA/VREFH from the 3.3 V rail (full scale 3.3 V). Details: `power.md` (§Primary Input Protection).
 | VIN_ADC | **L18** | PTA6 | DEFAULT (0x0) | not listed in Pinout_V1.3 / Normal | ADC2_SE13. 5 V buck input (after eFuse, 5–20 V) → divider 432 kΩ / 147 kΩ ∥ 5.1 V zener + 100 kΩ series / 147 kΩ (K ≈ 1/9.55) → 0.52–2.09 V at the ADC input, clamped at ≈ 3.04 V at a 38 V fault; 10 nF at the ADC input. VDDA/VREFH from the 3.3 V rail (full scale 3.3 V). Details: `power.md` (§Primary Input Protection).
 | **NOR FLASH MEMORY (SPI2)** | | | | | **Carried over from Rev1** |
 | FCSPI2_PCS0 (CS) | **L3** | PTE11 | ALT5 (0x5) | PD0 / Normal | Chip select. |
@@ -45,11 +44,12 @@ The full list of hardware interfaces included in the architecture of the board u
 | ENET_RXD0 | **V9** | PTC1 | ALT4 (0x4) | VDD_HV_B / UHS pad | Receive data line 0. |
 | ENET_RXD1 | **W9** | PTC0 | ALT4 (0x4) | VDD_HV_B / UHS pad | Receive data line 1. |
 | ENET_RXD2 | **Y9** | PTD9 | ALT4 (0x4) | VDD_HV_B / UHS pad | Receive data line 2. |
-| ENET_RXD3 | **W11** | PTB23 | ALT5 (0x5) | VDD_HV_B / HS pad | Receive data line 3. |
+| ENET_RXD3 | **Y8** | PTC15 | ALT5 (0x5) | VDD_HV_B / UHS pad | Receive data line 3. |
 | ENET_RX_DV_CTL | **V10** | PTD8 | ALT5 (0x5) | VDD_HV_B / HS pad | Receive control (RX DV). |
 | ENET_RX_CLK | **Y7** | PTD10 | ALT4 (0x4) | VDD_HV_B / HS pad | RGMII receiver clock. |
 | ENET_MDC | **T6** | PTE8 | ALT5 (0x5) | VDD_HV_B / Normal | PHY management interface (MDC clock). |
 | ENET_MDIO | **W4** | PTB4 | ALT5 (0x5) | VDD_HV_B / Normal | PHY management data line (MDIO). |
+| ENET_INTB (PHY interrupt) | **V5** | PTB30 | GPIO | VDD_HV_B / Normal | RTL8211FI (U12) pin 31 `INTB/PMEB` interrupt input; 4.75 kΩ pull-up to 3.3 V. |
 | **8 CANFD INTERFACES** | | | | | **7 plain + 1 with wakeup** |
 | FLEXCAN0_TX (WAKE) | **B8** | PTE21 | ALT4 (0x4) | PD0 / Normal | **Wakeup interface:** the `PD0` domain stays active in deep-sleep modes. |
 | FLEXCAN0_RX (WAKE) | **F10** | PTE22 | ALT4 (0x4) | PD0 / Normal | Bus receiver with wakeup-event support. |
@@ -171,7 +171,7 @@ Notes on the allocation:
 - **MON_V (22):** both the FC7300 (ADC1_SE14) and the SBC (dedicated SARADC_VIN4 on the Sige5 / SARADC_IN4 on the Sige7) sample the same net — two 12-bit ADCs on one sense line.
 - **MON_I (27):** current sense (shunt) — FC7300 ADC1_SE15 only.
 - **EXP_GPIO1–4 (28/29/31/33):** FTU channels in EPWM/CPWM mode (RM ch. 48) — PWM outputs; all can also be plain GPIO. **PTE24 (A6) and PTE25 (E9) are deliberately not used** — they are reserved by the storage design: microSD card detect (PTE24) and the optional Nano SD NAND load switch (PTE25), see `sd-storage.md`.
-- **CAN_INH — PTE26 (A4, PD0):** common inhibit line for the CAN1–7 transceivers (same pin as on the FC7300 demo boards V1.0/V2.0). PD0 domain — usable in STANDBY. The CAN0 (wakeup channel) transceiver must stay enabled while the MCU sleeps, so **CAN0_INH is tied Low (GND)** — the CAN_INH net only drives CAN1–7.
+- **CAN transceiver control:** the CAN0 (TJA1043, U2) transceiver is controlled from the FC7300 — **EN (PTA30/T3)**, **STBN (PTB20/W13)**, **WAKE (PTB19/W1**, via a PDTC124ET transistor with integrated base resistor**)**; **PTE26 (A4, PD0) reads the TJA1043 INH output** — inverted status monitor (1 kΩ + transistor, 31.6 kΩ pull-up), PD0 domain, readable in STANDBY. CAN1–7 (TJA1042, U3–U9): each **STB is pulled Low (10 kΩ to GND) — Normal mode, transceivers always enabled** (TJA1042 Table 4: STB Low = Normal, STB High = Standby; the TJA1042 also has an internal STB pull-up to VIO). Per-channel STB control from the FC7300 (7 × GPIO: A10/PTH19, A11/PTC26, A12/PTH23, A13/PTC6, A14/PTC7, A15/PTD30, A16/PTD29) is proposed as a functional improvement — not implemented in the current netlist.
 - **EXP_GPIO5 (35):** the "interrupt input" — GPIO with a pin interrupt; on the Sige5 the same position is GPIO0_C4 (PMUIO), so the SBC can use it as a deep-sleep wakeup source as well (input-only sharing is safe).
 - All 5 EXP_GPIOs support **asynchronous wakeup** of the FC7300 in low-power modes (RM ch. 42.3); the FC7300 forwards the event to the SBC via pin 10.
 - **PTE8 (T6) must not be used for INH:** it is already assigned to ENET_MDC (RGMII/SMI) and sits in the VDD_HV_B (PD1) domain — isolated in STANDBY.
