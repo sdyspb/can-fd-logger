@@ -10,7 +10,7 @@ Hardware design files, component selection, and assembly references for the CAN 
 | `shield-rev1.0-spec.md` | [CAN-FD Shield Rev1.0](shield-rev1.0-spec.md) — the shield-only solution |
 | `sbc-shield-rev1.0-spec.md` | [SBC + Shield Rev1.0 assembly](sbc-shield-rev1.0-spec.md) — the device-level solution |
 | `bom/`          | Bill of materials: [can-fd-logger-rev1.0-specification.xlsx](bom/can-fd-logger-rev1.0-specification.xlsx) — [BOM processing guide](bom/README.md) |
-| `schematics/`    | Schematics and wiring: [FC7300 HAT](schematics/fc7300-hat-fbd.md), [pinout](schematics/fc7300-hat-pinout.md), [power](schematics/power.md), [SBC SPI](schematics/40-pin-sige7-spi.md), [wake-up](schematics/can-wakeup.md), [RP2040 controller](schematics/system_controller.md) — [index](schematics/README.md) |
+| `schematics/`    | Schematics and wiring: [Rev1.0 full schematic (PDF)](schematics/can-fd-logger-sch-rev1.0.pdf), [Rev1.0 netlist (EDIF)](schematics/can-fd-logger-pcb.edn), [FC7300 HAT](schematics/fc7300-hat-fbd.md), [pinout](schematics/fc7300-hat-pinout.md), [power](schematics/power.md), [SBC SPI](schematics/40-pin-sige7-spi.md), [wake-up](schematics/can-wakeup.md), [RP2040 controller](schematics/system_controller.md) — [index](schematics/README.md) |
 | `pdf/`           | Reference PDFs (SBC boards, FC7300 demo boards, transceivers) |
 
 ## Modules

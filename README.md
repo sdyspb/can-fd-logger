@@ -44,6 +44,8 @@ interface and autonomous logging, the SBC provides compute, main storage and hos
 
 ![CANFD Shield PCB structure](hardware/schematics/can-fd-logger-rev1.0.svg)
 
+Full Rev1.0 board files: [schematic (PDF)](hardware/schematics/can-fd-logger-sch-rev1.0.pdf) · [netlist (EDIF)](hardware/schematics/can-fd-logger-pcb.edn)
+
 ## Repository layout
 
 ```structure
@@ -58,7 +60,7 @@ can-fd-logger/
 │   ├── sbc-shield-rev1.0-spec.md  # SBC + shield assembly specification
 │   ├── bom/                   # bill of materials (xlsx specification, GOST format)
 │   ├── pdf/                   # reference PDFs (SBC boards, FC7300 demo boards, components)
-│   └── schematics/            # FC7300 HAT (block diagram SVG), power, SBC SPI, wake-up, storage, RP2040
+│   └── schematics/            # Rev1.0 schematic (PDF) + netlist (EDIF), FC7300 HAT (block diagram SVG), power, SBC SPI, wake-up, storage, RP2040
 │
 ├── images/                    # enclosure renders
 │

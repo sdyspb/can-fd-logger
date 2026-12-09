@@ -22,6 +22,8 @@ Stage 1 documents:
 
 | File | Contents |
 | :--- | :--- |
+| [can-fd-logger-sch-rev1.0.pdf](can-fd-logger-sch-rev1.0.pdf) | Full Rev1.0 board schematic (all sheets, PADS Pro export) |
+| [can-fd-logger-pcb.edn](can-fd-logger-pcb.edn) | Rev1.0 board netlist (EDIF, PADS Pro export) |
 | [`fc7300-hat-fbd.md`](fc7300-hat-fbd.md) | Diagram of all interfaces connected to the FC7300F8MDT (CAN, RGMII, SPI, I2C, UART, SWD/JTAG, RESET/ISP) |
 | [`fc7300-hat-pinout.md`](fc7300-hat-pinout.md) | Full BGA320 pinout for the shield: active interfaces, MUX modes, power domains, debug signals; additional 40-pin interfaces for sub-shields (I2C UPS, ADC pair, 5 GPIO with PWM/IRQ) |
 | [`power.md`](power.md) | Shield power schematic: 12 V → 5 V / 3.3 V / 1.6 V (three regulators), CAN VBAT, optional LiFePO4 UPS + the «V15 Core Supply Configuration» section (V15_CFG / V15_BASE_DRIVER, three source modes: external / NPN / internal LDO, PMC registers, V15_MCU) |
@@ -50,6 +52,8 @@ Stage 2 documents:
 | File | Stage | Description |
 | :--- | :---: | :--- |
 | [`fc7300-hat-fbd.md`](fc7300-hat-fbd.md) | 1 | FC7300F8MDT interface diagram (CAN, RGMII, SPI, I2C, UART, SWD, RESET) |
+| [can-fd-logger-sch-rev1.0.pdf](can-fd-logger-sch-rev1.0.pdf) | 1 | Full Rev1.0 board schematic (all sheets, PADS Pro export) |
+| [can-fd-logger-pcb.edn](can-fd-logger-pcb.edn) | 1 | Rev1.0 board netlist (EDIF, PADS Pro export) |
 | [`fc7300-hat-pinout.md`](fc7300-hat-pinout.md) | 1 | BGA320 pinout for the shield: MUX, domains, debug, additional 40-pin interfaces |
 | [`power.md`](power.md) | 1 + 2 | Power: 12 V PD, LiFePO4 UPS, FC7300 shield rails (5 V / 3.3 V / 1.6 V), CAN VBAT + V15 (1.5 V core): V15_CFG / V15_BASE_DRIVER, source modes (external / NPN / LDO), PMC registers, V15_MCU |
 | [`sd-storage.md`](sd-storage.md) | 1 | microSD: the card in SPI mode on FCSPI5 (HS pad, 18.75 MHz), CD detect, ESD; alternative — soldered SD NAND |
