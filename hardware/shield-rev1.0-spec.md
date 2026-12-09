@@ -16,7 +16,7 @@ protection and the power tree, connected to the SBC through the 40-pin header.
 | Channel | FC7300 pins | Transceiver | Notes |
 | :--- | :--- | :--- | :--- |
 | **CAN0 (wakeup)** | PTE21 / PTE22 (FLEXCAN0, PD0) | TJA1043T-1J | Wakeup-capable: the PD0 domain stays active in deep sleep; EN/STBN/WAKE controlled from the FC7300, INH status monitor on PTE26 (PD0) |
-| **CAN1–CAN7** | PTE6/PTE2, PTD16/PTD15, PTA31/PTB18, PTC8/PTB17, PTC13/PTC12, PTC19/PTC24, PTD25/PTB10 | TJA1042T-3-1J | STB = 10 kΩ → GND (Normal mode, always enabled); per-channel STB control proposed (7 × GPIO A10–A16, not implemented) |
+| **CAN1–CAN7** | PTE6/PTE2, PTD16/PTD15, PTA31/PTB18, PTC8/PTB17, PTC13/PTC12, PTC19/PTC24, PTD25/PTB10 | TJA1042T-3-1J | STB = 10 kΩ → GND (Normal mode, fail-safe) + per-channel control from FC7300 GPIOs A10–A16 (`CAN1_STB`–`CAN7_STB`; STB High = Standby) |
 
 - Connectors: 2× **TE Multilock 174049-2** — Multilock 1 (CAN0–CAN3), Multilock 2 (CAN4–CAN7)
 - Transceiver `VBAT` is wired **directly to the 12 V rail** — CAN bus wakeup stays available in any sleep state

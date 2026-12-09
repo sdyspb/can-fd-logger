@@ -4,7 +4,7 @@
     (keywordMap  (keywordLevel 0))
     (status
       (written
-        (timestamp 2026 12 9 1 32 19)
+        (timestamp 2026 12 9 18 24 46)
         (author "Siemens")
         (program "xDX Designer Edif Exporter"
           (version "PADS Professional VX.2.12 <22031615>  2023-01-19 10:20:56")
@@ -11739,23 +11739,17 @@
               )
             )
             (instance  (rename &04435I633 "$35I633")
-              (viewRef res  (cellRef RES0550402055100R0551045  (libraryRef Resistor)))
+              (viewRef res  (cellRef RES0550402055100k0551045  (libraryRef Resistor)))
               (portInstance N1  (designator "1"))
               (portInstance N2  (designator "2"))
               (designator "R?")
-              (property  (rename Cell_Name "Cell Name")  (string "")
+              (property Value  (string "100k")
                 (owner "Siemens")
               )
-              (property Value  (string "100")
+              (property  (rename Part_Name "Part Name")  (string "RES-0402-100k-1%37%")
                 (owner "Siemens")
               )
-              (property  (rename Part_Label "Part Label")  (string "RES-0402-100R-1%37%")
-                (owner "Siemens")
-              )
-              (property  (rename Part_Name "Part Name")  (string "RES-0402-100R-1%37%")
-                (owner "Siemens")
-              )
-              (property  (rename Part_Number_NP "Part Number NP")  (string "")
+              (property  (rename Part_Label "Part Label")  (string "RES-0402-100k-1%37%")
                 (owner "Siemens")
               )
             )
@@ -15893,6 +15887,30 @@
               )
             )
             (net
+             CAN2_STB
+              (joined
+                (portRef PTC26057DISABLED057FTU9_CH7057FLEXCAN2_TX  (instanceRef &0444I50))
+                (portRef STB  (instanceRef &04419I2992))
+                (portRef N2  (instanceRef &04419I3006))
+              )
+            )
+            (net
+             CAN4_STB
+              (joined
+                (portRef PTC6057DISABLED057FCUART1_RX057FTU3_CH2057FTU1_QD_PHB  (instanceRef &0444I50))
+                (portRef STB  (instanceRef &04421I2992))
+                (portRef N2  (instanceRef &04421I3006))
+              )
+            )
+            (net
+             CAN5_STB
+              (joined
+                (portRef PTC7057ADC1_SE30057FCUART1_TX057FTU3_CH3  (instanceRef &0444I50))
+                (portRef STB  (instanceRef &04422I2992))
+                (portRef N2  (instanceRef &04422I3006))
+              )
+            )
+            (net
              GMAC0_TXEN
               (joined
                 (portRef PTD12057DISABLED057FTU6_CH5057FCUART2_RTS057TRACE_D3057ENET_TX_EN_CTL057OSPI_A_IO6057FCSPI3_SOUT  (instanceRef &0445I49))
@@ -15990,6 +16008,22 @@
                 (portRef N2  (instanceRef &04432I2082))
                 (portRef N1  (instanceRef &04432I2124))
                 (portRef A1  (instanceRef &04432I2275))
+              )
+            )
+            (net
+             CAN6_STB
+              (joined
+                (portRef PTD30057DISABLED057FTU4_CH7057FLEXCAN5_TX057SENT1_RXD3057FTU2_QD_PHB057MSC1_SDI1  (instanceRef &0445I49))
+                (portRef STB  (instanceRef &04423I2992))
+                (portRef N2  (instanceRef &04423I3006))
+              )
+            )
+            (net
+             CAN7_STB
+              (joined
+                (portRef PTD29057DISABLED057FTU4_CH5057FCUART15_TX057SENT1_RXD1057FTU1_QD_PHB057MSC1_EN1  (instanceRef &0445I49))
+                (portRef STB  (instanceRef &04424I2992))
+                (portRef N2  (instanceRef &04424I3006))
               )
             )
             (net
@@ -16259,6 +16293,14 @@
               )
             )
             (net
+             CAN1_STB
+              (joined
+                (portRef PTH19057ADC1_SE27057SENT1_RXD0057FTU1_CH4057FCUART10_RX057TRGSEL_OUT0  (instanceRef &0449I49))
+                (portRef STB  (instanceRef &04418I2992))
+                (portRef N2  (instanceRef &04418I3006))
+              )
+            )
+            (net
              SDMMC0_CLK
               (joined
                 (portRef PTH17057DISABLED057FCSPI5_SCK057FTU8_CH3057MSC1_SOP  (instanceRef &0449I49))
@@ -16272,6 +16314,14 @@
                 (portRef PTH16057DISABLED057FCSPI5_PCS0057FTU8_CH2057MSC1_FCLP  (instanceRef &0449I49))
                 (portRef N1  (instanceRef &04428I593))
                 (portRef A1  (instanceRef &04428I1793))
+              )
+            )
+            (net
+             CAN3_STB
+              (joined
+                (portRef PTH23057DISABLED057FTU9_CH6057FLEXCAN2_RX  (instanceRef &0449I49))
+                (portRef STB  (instanceRef &04420I2992))
+                (portRef N2  (instanceRef &04420I3006))
               )
             )
             (net
@@ -17106,13 +17156,6 @@
               )
             )
             (net
-              (rename &04418N3014 "$18N3014")
-              (joined
-                (portRef STB  (instanceRef &04418I2992))
-                (portRef N2  (instanceRef &04418I3006))
-              )
-            )
-            (net
               (rename &04419N2784 "$19N2784")
               (joined
                 (portRef N1  (instanceRef &04419I2804))
@@ -17126,13 +17169,6 @@
                 (portRef N2  (instanceRef &04419I2812))
                 (portRef N2  (instanceRef &04419I2711))
                 (portRef N2  (instanceRef &04419I3030))
-              )
-            )
-            (net
-              (rename &04419N3014 "$19N3014")
-              (joined
-                (portRef STB  (instanceRef &04419I2992))
-                (portRef N2  (instanceRef &04419I3006))
               )
             )
             (net
@@ -17152,13 +17188,6 @@
               )
             )
             (net
-              (rename &04420N3014 "$20N3014")
-              (joined
-                (portRef STB  (instanceRef &04420I2992))
-                (portRef N2  (instanceRef &04420I3006))
-              )
-            )
-            (net
               (rename &04421N2784 "$21N2784")
               (joined
                 (portRef N1  (instanceRef &04421I2804))
@@ -17172,13 +17201,6 @@
                 (portRef N2  (instanceRef &04421I2812))
                 (portRef N2  (instanceRef &04421I2711))
                 (portRef N2  (instanceRef &04421I3030))
-              )
-            )
-            (net
-              (rename &04421N3014 "$21N3014")
-              (joined
-                (portRef STB  (instanceRef &04421I2992))
-                (portRef N2  (instanceRef &04421I3006))
               )
             )
             (net
@@ -17198,13 +17220,6 @@
               )
             )
             (net
-              (rename &04422N3014 "$22N3014")
-              (joined
-                (portRef STB  (instanceRef &04422I2992))
-                (portRef N2  (instanceRef &04422I3006))
-              )
-            )
-            (net
               (rename &04423N2784 "$23N2784")
               (joined
                 (portRef N1  (instanceRef &04423I2804))
@@ -17221,13 +17236,6 @@
               )
             )
             (net
-              (rename &04423N3014 "$23N3014")
-              (joined
-                (portRef STB  (instanceRef &04423I2992))
-                (portRef N2  (instanceRef &04423I3006))
-              )
-            )
-            (net
               (rename &04424N2784 "$24N2784")
               (joined
                 (portRef N1  (instanceRef &04424I2804))
@@ -17241,13 +17249,6 @@
                 (portRef N2  (instanceRef &04424I2812))
                 (portRef N2  (instanceRef &04424I2711))
                 (portRef N2  (instanceRef &04424I3030))
-              )
-            )
-            (net
-              (rename &04424N3014 "$24N3014")
-              (joined
-                (portRef STB  (instanceRef &04424I2992))
-                (portRef N2  (instanceRef &04424I3006))
               )
             )
             (net
@@ -17309,9 +17310,9 @@
             (net
               (rename &04435N17 "$35N17")
               (joined
+                (portRef N1  (instanceRef &04435I633))
                 (portRef N2  (instanceRef &04435I625))
                 (portRef IMON  (instanceRef &04435I360))
-                (portRef N1  (instanceRef &04435I633))
               )
             )
             (net
@@ -20178,12 +20179,6 @@
           (instanceBackAnnotate
             (instanceRef &04435I633  (viewRef NETLIST_VIEW))
             (designator "R99")
-            (property  (rename Part_Number_NP "Part Number NP")  (string "RES-0402-100R-1%37%")
-              (owner "Siemens")
-            )
-            (property  (rename Cell_Name "Cell Name")  (string "RESC1005_IS0402L")
-              (owner "Siemens")
-            )
           )
           (instanceBackAnnotate
             (instanceRef &04435I674  (viewRef NETLIST_VIEW))
