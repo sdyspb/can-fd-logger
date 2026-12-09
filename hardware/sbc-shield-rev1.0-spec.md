@@ -7,7 +7,7 @@ protection, power tree, debug) are specified in
 [`shield-rev1.0-spec.md`](shield-rev1.0-spec.md) and are **not repeated here** —
 this document covers only what the SBC and the assembly add.
 
-- Assembly model (SolidWorks): [release rev1.0](https://github.com/sdyspb/can-fd-logger/releases/download/rev1.0/can-fd-logger-multilock.SLDASM)
+- Assembly model (SolidWorks): [release rev1.0](https://github.com/sdyspb/can-fd-logger/releases/download/rev1.0/can-fd-logger-sige.SLDASM)
 - SBC selection: [`schematics/40-pin-sige5-spi.md`](schematics/40-pin-sige5-spi.md) (primary), [`schematics/40-pin-sige7-spi.md`](schematics/40-pin-sige7-spi.md) (backup)
 
 ## Composition

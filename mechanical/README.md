@@ -10,4 +10,4 @@ Model files are not stored in the repository — they are distributed as
 | File | Description | Release |
 | :--- | :--- | :--- |
 | `can-fd-logger-pcb.step` | Rev1.0 PCB model (STEP) | [rev1.0](https://github.com/sdyspb/can-fd-logger/releases/download/rev1.0/can-fd-logger-pcb.step) |
-| `can-fd-logger-multilock.SLDASM` | Rev1.0 shield PCB and SBC assembly (SolidWorks) | [rev1.0](https://github.com/sdyspb/can-fd-logger/releases/download/rev1.0/can-fd-logger-multilock.SLDASM) |
+| `can-fd-logger-sige.SLDASM` | Rev1.0 shield PCB and SBC (Sige) assembly (SolidWorks) | [rev1.0](https://github.com/sdyspb/can-fd-logger/releases/download/rev1.0/can-fd-logger-sige.SLDASM) |
