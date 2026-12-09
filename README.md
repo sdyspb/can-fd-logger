@@ -2,7 +2,7 @@
 
 Automotive CAN / CAN FD logger built on a single-board computer running Armbian.
 
-![CAN FD logger — multi-lock PD enclosure](images/can-fd-logger-multilock-pd-2026-12-08.png)
+![CAN FD logger — Sige assembly (black & white render)](images/can-fd-logger-sige-bw-2026-12-09.png)
 
 ## Overview
 
