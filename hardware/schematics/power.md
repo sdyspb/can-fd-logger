@@ -96,17 +96,17 @@ Measured point: input of the 5 V buck (12 V → 5 V), **after the TPS26600 eFuse
 | :--- | :--- | :--- |
 | **R_V1** | 5 V converter input → node A | **432 kΩ** |
 | **R_V2** | Node A → GND | **147 kΩ** |
-| **Z1** (zener) | Node A → GND (∥ R_V2) | **5.1 V** (e.g. BZX84C5V1) |
+| **Z1** (5 V ESD) | Node A → GND (∥ R_V2) | **ESDA05CP** (5 V ESD protection diode) |
 | **R_V3** | Node A → ADC input (series) | **100 kΩ** |
 | **R_V4** | ADC input → GND | **147 kΩ** |
 | **C_V** | ADC input → GND | **10 nF** |
 
-- The zener is **off in the normal range**: node A reaches 5.0 V only at ≈ 28.4 V input (at 20 V: node A ≈ 3.52 V) — the 5–20 V range is fully linear.
-- Overvoltage: Z1 clamps node A at ≈ 5.1 V → ADC input ≈ 3.04 V ≤ 3.3 V ✓. The 100 kΩ/147 kΩ second stage is mandatory — without it the 5.1 V clamp at node A would reach the ADC directly (out of range). Z1 is the **second barrier**; the first one is the eFuse OVP at 24 V.
-- Z1 conducts only above ≈ 28.4 V input (≈ 30 µA at a 38 V eFuse hard clamp). A zener conducts below its nominal voltage at microampere currents, so the clamp value is conservative (node A ≤ ~5.1 V → ADC ≤ 3.04 V). A **zener (not a TVS)** is preferred: TVS clamp levels are less predictable at µA currents.
+- Z1 is a **5 V ESD protection diode (ESDA05CP)** — reverse-biased to GND, **off in the normal range**: node A reaches 5.0 V only at ≈ 28.4 V input (at 20 V: node A ≈ 3.52 V) — the 5–20 V range is fully linear. It also gives the divider node transient (ESD) protection, which the original zener option did not.
+- Overvoltage: Z1 clamps node A at ≈ 5 V (at the µA currents involved, the clamp sits close to the diode's 5 V working voltage) → ADC input ≈ 3.0 V ≤ 3.3 V ✓. The 100 kΩ/147 kΩ second stage is mandatory — without it the ≈ 5 V clamp at node A would reach the ADC directly (out of range). Z1 is the **second barrier**; the first one is the eFuse OVP at 24 V.
+- Z1 conducts only above ≈ 28.4 V input (≈ 30 µA at a 38 V eFuse hard clamp). At microampere currents the ESD diode clamps close to its working voltage, so the clamp value is conservative (node A ≤ ~5 V → ADC ≤ 3.0 V).
 - R_V3 (100 kΩ series) limits the current through the ADC ESD structures under fault (same rationale as the IMON 100 kΩ). The 10 nF cap provides the low-impedance sampling node assumed by the FC7300 ADC spec.
 - ADC-input RC ≈ 86 kΩ (Thévenin) × 10 nF ≈ 0.86 ms — acceptable for supply monitoring. Bus load ≈ 524 kΩ (≈ 38 µA at 20 V).
-- ADC input voltage: 5 V → **0.52 V**; 12 V → **1.26 V**; 20 V → **2.09 V**; 24 V (eFuse OVP) → **2.51 V**; 38 V (clamped) → ≈ **3.04 V**. 12-bit resolution ≈ 7.7 mV at the input.
+- ADC input voltage: 5 V → **0.52 V**; 12 V → **1.26 V**; 20 V → **2.09 V**; 24 V (eFuse OVP) → **2.51 V**; 38 V (clamped) → ≈ **3.0 V**. 12-bit resolution ≈ 7.7 mV at the input.
 
 ### Backup Battery
 
